@@ -1,39 +1,39 @@
-name: A number looks wrong
-description: Something in your story doesn't add up.
-title: "Numbers: "
+name: 统计数字有误
+description: 年鉴里的数字与预期不符。
+title: "统计问题 · "
 labels: ["numbers"]
 body:
   - type: markdown
     attributes:
       value: |
-        **Please never attach your history, prompts, session files or the story page.** Tell us the numbers you see and the ones you expected; that is all we need.
+        请使用虚构数据。切勿上传对话原文、历史记录、私人路径或完整年鉴。
   - type: input
     id: chapter
     attributes:
-      label: Which chapter?
-      placeholder: For example, "Your hour is", "You wrote", the heatmap
+      label: 涉及哪个章节？
+      placeholder: 例如黄金时段、写下的字数、一年方格
     validations:
       required: true
   - type: textarea
     id: saw
     attributes:
-      label: What it says, and what you expected
-      placeholder: It says 1,200 messages. I think it was closer to 4,000, because...
+      label: 实际结果和预期结果
+      placeholder: 例如显示 1200 条消息，预期有 4000 条，原因是……
     validations:
       required: true
   - type: input
     id: agents
     attributes:
-      label: Which agents do you use?
-      placeholder: Claude Code and Cursor
+      label: 使用了哪些助手？
+      placeholder: Claude Code 和 Cursor
   - type: textarea
     id: look
     attributes:
-      label: The --look table (optional)
-      description: Run `npx github:LaXnZ/agents-wrapped --look` and paste the table. It only has agent names, counts and dates.
+      label: --look 的统计表（可选）
+      description: 运行 `npx github:yuyyuOfficial/agents-wrapped --look`，检查并移除敏感内容后再粘贴。
       render: text
   - type: dropdown
     id: os
     attributes:
-      label: Your computer
+      label: 操作系统
       options: [macOS, Windows, Linux]

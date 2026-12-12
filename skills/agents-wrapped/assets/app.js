@@ -96,37 +96,37 @@ const api = {
     const x = cv.getContext('2d'), k = cv.width / 1240, M = 96; x.setTransform(k, 0, 0, k, 0, 0); x.fillStyle = rgb(C.ivory); x.fillRect(0, 0, 1240, 1754);
     const b = fill({ fit: true, art: (i, u) => A.spark(i, u, 0, { still: true }) }, { x: M, y: 170, w: 1240 - M * 2, h: 1080, W: 1240, H: 1754 }, {}); paint(x, (i) => A.spark(i, b, 0, { still: true }), 2);
     const write = (t, px, py, sz, f = 'Serif', w = 600, o = 1, al = 'left') => { x.globalAlpha = o; x.font = `${w} ${sz}px "Wrapped ${f}",Georgia,serif`; x.textAlign = al; x.fillStyle = rgb(C.ink); x.fillText(t, px, py); x.globalAlpha = 1; };
-    write(S.name ? `${S.name}’s ${PERIOD}` : `My ${PERIOD}`, M, 118, 44); write('Agents Wrapped', 1240 - M, 118, 30, 'Sans', 500, 0.7, 'right');
+    write(signature ? tr`${signature}’s ${PERIOD}` : tr`My ${PERIOD}`, M, 118, 44); write(tr('Agents Wrapped'), 1240 - M, 118, 30, 'Sans', 500, 0.7, 'right');
     let z = 108; do { x.font = `600 ${z}px "Wrapped Serif"`; z -= 4; } while (x.measureText(S.persona.name).width > 1240 - M * 2 && z > 50); write(S.persona.name, M, 1380, z + 4);
     let y = 30; do { x.font = `500 ${y}px "Wrapped Sans"`; y -= 1; } while (x.measureText(S.persona.line).width > 1240 - M * 2 && y > 18); write(S.persona.line, M, 1440, y + 1, 'Sans', 500, 0.8);
-    [[fmt(S.prompts), 'messages'], [fmt(S.active), 'days together'], [fmt(S.hours), 'hours, at least'], [fmt(S.words), 'words written']].forEach(([v, l], i) => { const px = M + i * 262; write(v, px, 1580, 58); write(l, px, 1618, 24, 'Sans', 500, 0.75); });
-    write('One strip of paper for every day. github.com/LaXnZ/agents-wrapped', M, 1700, 22, 'Sans', 500, 0.6);
+    [[fmt(S.prompts), tr('messages')], [fmt(S.active), tr('days together')], [fmt(S.hours), tr('hours, at least')], [fmt(S.words), tr('words written')]].forEach(([v, l], i) => { const px = M + i * 262; write(v, px, 1580, 58); write(l, px, 1618, 24, 'Sans', 500, 0.75); });
+    write(tr('One strip of paper for every day. github.com/LaXnZ/agents-wrapped'), M, 1700, 22, 'Sans', 500, 0.6);
     x.setTransform(1, 0, 0, 1, 0, 0);
   },
   finalCard(cv, [, bg, ink]) {
     const x = cv.getContext('2d'), M = 84, dark = ink === C.ivory; x.fillStyle = rgb(bg); x.fillRect(0, 0, 1080, 1920);
     const b = fill({ fit: true, art: (i, u) => A.spark(i, u, 0, { still: true }) }, { x: M, y: 170, w: 1080 - M * 2, h: 900, W: 1080, H: 1920 }, {}); paint(x, (i) => A.spark(i, b, 0, { still: true, colour: BOLD.includes(bg) ? (i % 7 < 2 ? C.ivory : C.ink) : undefined }), 2);
     const write = (t, px, py, sz, f = 'Serif', w = 600, o = 1, al = 'left') => { x.globalAlpha = o; x.font = `${w} ${sz}px "Wrapped ${f}",Georgia,serif`; x.textAlign = al; x.textBaseline = 'alphabetic'; x.fillStyle = rgb(ink); x.fillText(t, px, py); x.globalAlpha = 1; return x.measureText(t).width; };
-    write(S.name ? `${S.name}’s ${PERIOD}` : `My ${PERIOD}`, M, 118, 46); write('Agents Wrapped', 1080 - M, 118, 34, 'Sans', 500, 0.8, 'right');
+    write(signature ? tr`${signature}’s ${PERIOD}` : tr`My ${PERIOD}`, M, 118, 46); write(tr('Agents Wrapped'), 1080 - M, 118, 34, 'Sans', 500, 0.8, 'right');
     let z = 132; do { x.font = `600 ${z}px "Wrapped Serif"`; z -= 4; } while (x.measureText(S.persona.name).width > 1080 - M * 2 && z > 60); write(S.persona.name, M, 1210, z + 4);
-    const facts = [[fmt(S.prompts), 'messages'], [fmt(S.active), 'days together'], [fmt(S.hours), 'hours, at least'], [fmt(S.words), 'words written'], S.models[0] ? [S.models[0].name, 'top model'] : [hourName(S.clock.indexOf(Math.max(...S.clock))), 'busiest hour'], S.agents.length > 1 ? [fmt(S.agents.length), 'agents'] : [fmt(S.streak.days), 'days in a row']];
+    const facts = [[fmt(S.prompts), tr('messages')], [fmt(S.active), tr('days together')], [fmt(S.hours), tr('hours, at least')], [fmt(S.words), tr('words written')], S.models[0] ? [S.models[0].name, tr('top model')] : [hourName(S.clock.indexOf(Math.max(...S.clock))), tr('busiest hour')], S.agents.length > 1 ? [fmt(S.agents.length), tr('agents')] : [fmt(S.streak.days), tr('days in a row')]];
     facts.forEach(([v, k], i) => { const px = M + (i % 2) * 470, py = 1372 + ((i / 2) | 0) * 160; let s = 78; do { x.font = `600 ${s}px "Wrapped Serif"`; s -= 2; } while (x.measureText(v).width > 430 && s > 30); write(v, px, py, s + 2); write(k, px, py + 44, 32, 'Sans', 500, dark ? 0.8 : 0.85); });
-    write('github.com/LaXnZ/agents-wrapped', M, 1850, 28, 'Sans', 500, 0.75);
+    write(tr('github.com/LaXnZ/agents-wrapped'), M, 1850, 28, 'Sans', 500, 0.75);
   },
 };
 /** Gives a file to the person: the share sheet on a phone, the downloads folder anywhere else. */
 async function hand_(blob, name) {
   const file = new File([blob], name, { type: blob.type });
   if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === 'AbortError') return; } }
-  const url = URL.createObjectURL(blob), a = h('a', { href: url, download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000); tell('Saved to your downloads');
+  const url = URL.createObjectURL(blob), a = h('a', { href: url, download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000); tell(tr('Saved to your downloads'));
 }
 /** Lays out a few words, a headline and a few more words for a picture. Returns each line with its place. */
 function setWords(x, c, M, end, wide) {
-  const wrap = (t, font) => { x.font = font; const o = ['']; for (const w of t.split(' ')) { const l = o.at(-1), n = l ? l + ' ' + w : w; if (l && x.measureText(n).width > wide) o.push(w); else o[o.length - 1] = n; } return o; }, sans = (z) => `500 ${z}px "Wrapped Sans",sans-serif`, lines = [];
+  const wrap = (t, font) => { x.font = font; const o = ['']; for (const w of zh ? t.match(/[a-zA-Z0-9.,:%]+\s*|.\s*/gu) || [] : t.split(' ')) { const l = o.at(-1), n = l ? l + (zh ? '' : ' ') + w : w; if (l && x.measureText(n).width > wide && !(zh && /^[，。？！、」》]/.test(w))) o.push(w); else o[o.length - 1] = n; } return o; }, sans = (z) => `500 ${z}px "Wrapped Sans",sans-serif`, lines = [];
   let y = 0, z = 250, ls; for (const text of wrap(c.lead, sans(46))) { lines.push({ text, x: M, y, font: sans(46) }); y += 58; }
   const serif = () => `600 ${z}px "Wrapped Serif",Georgia,serif`, over = (n) => ls.length > n || ls.some((l) => x.measureText(l).width > wide);
   do { z -= 3; ls = wrap(c.big, serif()); } while (z > 118 && over(1)); if (over(1)) { z = 172; do { z -= 3; ls = wrap(c.big, serif()); } while (z > 84 && over(2)); } // one line is nicer, if it stays big
-  y += z * 0.72; for (const text of ls) { lines.push({ text, x: M, y, font: serif(), big: true }); y += z * 0.98; } y -= z * 0.98 - 46 - z * 0.24;
+  y += z * (zh ? 0.92 : 0.72); for (const text of ls) { lines.push({ text, x: M, y, font: serif(), big: true }); y += z * (zh ? 1.15 : 0.98); } y -= z * (zh ? 1.15 : 0.98) - 46 - z * 0.24;
   for (const text of wrap(c.tail, sans(44))) { y += 22; lines.push({ text, x: M, y, font: sans(44) }); y += 36; }
   const down = end - lines.at(-1).y; for (const l of lines) l.y += down; return lines;
 }
@@ -141,22 +141,22 @@ function picture(ch, q, bg, dark, shape = 'tall') {
   else { lines = setWords(x, c, M, CH - 185, 912); const top = shape === 'square' ? 70 : 110, hh = Math.max(200, lines[0].y - 100 - top), w = 1080 - M * 2; b = fill(ch, { x: M, y: top, w, h: hh, cx: 540, cy: top + hh / 2, r: Math.min(w, hh) / 2, k: shape === 'square' ? 1.7 : 2.3, W: CW, H: CH }, st); }
   x.fillStyle = rgb(bg); x.fillRect(0, 0, CW, CH); paint(x, (i) => ch.art(i, b, 4, st), 2); ch.over?.(x, b, st, ink); ch.poster?.(x, b, 1);
   x.fillStyle = ink; x.textAlign = 'left'; x.textBaseline = 'alphabetic'; for (const l of lines) { x.font = l.font; x.fillText(l.text, l.x, l.y); }
-  x.globalAlpha = 0.75; x.font = '500 28px "Wrapped Sans",sans-serif'; x.fillText(S.name ? `${S.name}\u2019s ${PERIOD}` : `My ${PERIOD}`, shape === 'wide' ? 1000 : M, CH - 70); x.textAlign = 'right'; x.fillText('Agents Wrapped', CW - M, CH - 70); return cv;
+  x.globalAlpha = 0.75; x.font = '500 28px "Wrapped Sans",sans-serif'; x.fillText(signature ? tr`${signature}\u2019s ${PERIOD}` : tr`My ${PERIOD}`, shape === 'wide' ? 1000 : M, CH - 70, 630); x.textAlign = 'right'; x.fillText(tr('Agents Wrapped'), CW - M, CH - 70); return cv;
 }
-const saveChapter = () => { const ch = CHAPTERS[at]; api.save(picture(ch, q, bgTo, document.body.classList.contains('dark')), `agents-wrapped-${FILE}-${ch.id}`); };
+const saveChapter = () => { const ch = CHAPTERS[at]; if (!ch.card?.(q)) return; api.save(picture(ch, q, bgTo, document.body.classList.contains('dark')), `agents-wrapped-${FILE}-${ch.id}`); };
 let filming = false;
 async function saveFilm(button) {
-  if (filming) return; if (!(await Film.able())) return tell('This browser can’t make videos. Try Chrome or Edge.');
-  filming = true; button.setAttribute('aria-busy', 'true'); const back_ = (n, t) => button.isConnected && say(button, n, t); back_('film', 'Making 0%'); await new Promise((r) => setTimeout(r, 50));
-  try { const f = await Film.make((k) => { const t = `Making ${Math.floor(k * 100)}%`; if (button.lastChild.data !== t) back_('film', t); }); await hand_(f.file, `agents-wrapped-${FILE}.mp4`); if (!f.music) tell('Saved, without music. Chrome can add it.'); } catch { tell('That didn’t work. Try Chrome or Edge.'); }
-  filming = false; button.removeAttribute('aria-busy'); back_('film', 'Save video');
+  if (filming) return; if (!(await Film.able())) return tell(tr('This browser can’t make videos. Try Chrome or Edge.'));
+  filming = true; button.setAttribute('aria-busy', 'true'); const back_ = (n, t) => button.isConnected && say(button, n, t); back_('film', tr('Making 0%')); await new Promise((r) => setTimeout(r, 50));
+  try { const f = await Film.make((k) => { const t = tr`Making ${Math.floor(k * 100)}%`; if (button.lastChild.data !== t) back_('film', t); }); await hand_(f.file, `agents-wrapped-${FILE}.mp4`); if (!f.music) tell(tr('Saved, without music. Chrome can add it.')); } catch { tell(tr('That didn’t work. Try Chrome or Edge.')); }
+  filming = false; button.removeAttribute('aria-busy'); back_('film', tr('Save video'));
 }
 
 // Every chapter asks for something first. The main button does it, and so does a hand on the artwork.
 // When it is done the button turns into Next. Chapters you have done stay open until you play again.
 const did = new Set(), todo = (id) => !did.has(id) && !!CHAPTERS.find((c) => c.id === id)?.act, act = () => (todo(CHAPTERS[at].id) ? CHAPTERS[at].act : null);
 function button(a = act()) {
-  const b = $('next'), ch = CHAPTERS[at]; b.replaceChildren(...(a ? [icon(a.icon), h('span', null, a.label)] : [h('span', null, ch.last ? 'Play again' : 'Next'), icon(ch.last ? 'again' : 'next')])); document.body.classList.toggle('todo', !!act()); $('keep').hidden = !ch.card || !ch.card(q);
+  const b = $('next'), ch = CHAPTERS[at]; b.replaceChildren(...(a ? [icon(a.icon), h('span', null, a.label)] : [h('span', null, ch.last ? tr('Play again') : tr('Next')), icon(ch.last ? 'again' : 'next')])); document.body.classList.toggle('todo', !!act()); $('keep').hidden = !ch.card || !ch.card(q);
 }
 /** Before it is done, the words ask instead of tell. They use the same room, so nothing moves later. */
 function ask(words, a) {
@@ -203,10 +203,10 @@ function pointer(dt, ch) {
 const go = (d) => { if (!started && d > 0) return api.start(); const n = at + d; if (n < 0) return; if (d > 0 && act()) return remind(); if (n >= CHAPTERS.length) did.clear(); show(n >= CHAPTERS.length ? 0 : n); };
 
 $('next').onclick = () => (act() ? perform() : go(1)); $('back').onclick = () => go(-1); $('keep').onclick = saveChapter;
-Sound.style(S.music); if (S.music === 'none') { const b = $('sound'); b.classList.add('off'); b.title = 'Turn the sound on'; b.setAttribute('aria-label', b.title); }
-$('sound').onclick = () => { const on = Sound.toggle(), b = $('sound'); b.classList.toggle('off', !on); b.title = `Turn the sound ${on ? 'off' : 'on'}`; b.setAttribute('aria-label', b.title); };
+Sound.style(S.music); if (S.music === 'none') { const b = $('sound'); b.classList.add('off'); b.title = tr('Turn the sound on'); b.setAttribute('aria-label', b.title); }
+$('sound').onclick = () => { const on = Sound.toggle(), b = $('sound'); b.classList.toggle('off', !on); b.title = zh ? (on ? '关闭声音' : '打开声音') : `Turn the sound ${on ? 'off' : 'on'}`; b.setAttribute('aria-label', b.title); };
 const all = $('all');
-$('menu').onclick = () => { all.replaceChildren(h('div', { class: 'top' }, h('h2', null, 'All chapters'), h('button', { type: 'button', class: 'shut', 'aria-label': 'Close', title: 'Close', onclick: () => all.close() }, icon('shut'))), h('ol', null, CHAPTERS.map((c, i) => { const b = h('button', { type: 'button', 'aria-current': i === at ? 'true' : undefined, onclick: () => { all.close(); started = true; document.body.classList.add('going'); Sound.start(); show(i); } }, icon(c.icon), h('span', null, c.title)); b.style.setProperty('--c', rgb(c.bg)); b.classList.toggle('dark', !!c.dark); return h('li', null, b); }))); all.showModal(); };
+$('menu').onclick = () => { all.replaceChildren(h('div', { class: 'top' }, h('h2', null, tr('All chapters')), h('button', { type: 'button', class: 'shut', 'aria-label': tr('Close'), title: tr('Close'), onclick: () => all.close() }, icon('shut'))), h('ol', null, CHAPTERS.map((c, i) => { const b = h('button', { type: 'button', 'aria-current': i === at ? 'true' : undefined, onclick: () => { all.close(); started = true; document.body.classList.add('going'); Sound.start(); show(i); } }, icon(c.icon), h('span', null, c.title)); b.style.setProperty('--c', rgb(c.bg)); b.classList.toggle('dark', !!c.dark); return h('li', null, b); }))); all.showModal(); };
 all.addEventListener('click', (e) => e.target === all && all.close());
 
 addEventListener('keydown', (e) => {

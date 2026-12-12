@@ -3,4 +3,4 @@ Allow: /
 Disallow: /demo.html
 Disallow: /og.html
 
-Sitemap: https://laxnz.github.io/agents-wrapped/sitemap.xml
+Sitemap: https://yuyyuofficial.github.io/agents-wrapped/sitemap.xml

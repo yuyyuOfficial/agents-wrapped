@@ -1,30 +1,30 @@
-title: "Idea: "
+title: "建议 · "
 labels: ["idea"]
 body:
   - type: markdown
     attributes:
       value: |
-        Ideas with the most thumbs up get built first. Before posting, look at [what's next](https://laxnz.github.io/agents-wrapped/#next); your idea may already be there to vote on.
+        分享一个能让年鉴更好用的想法。
   - type: dropdown
     id: kind
     attributes:
-      label: What kind of idea?
+      label: 建议类型
       options:
-        - A new screen in the story
-        - A new thing to make (like Duet or the poster)
-        - Something about the website
-        - Something else
+        - 新章节
+        - 新作品形式，例如合奏或海报
+        - 网站设计
+        - 其他
     validations:
       required: true
   - type: textarea
     id: idea
     attributes:
-      label: The idea
-      description: What would you see, and what would you do with your hands before Next appears?
+      label: 你的想法
+      description: 希望看到什么？进入下一章前，可以做哪些互动？
     validations:
       required: true
   - type: textarea
     id: data
     attributes:
-      label: Which numbers would it use? (optional)
-      description: Remember it only ever uses counts, never your words, file names or projects.
+      label: 需要哪些统计数据？（可选）
+      description: 请只使用统计数据，不要包含对话、文件名或项目名。

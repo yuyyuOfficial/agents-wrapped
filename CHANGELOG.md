@@ -1,4 +1,13 @@
-# Changelog
+# 更新记录
+
+## 1.17.3-zh.1 · 2026-12-12
+
+- 新增「纸上年鉴」中文插件，默认简体中文，通过 `--lang en` 切换英文。
+- 增加中文首页、示例年鉴、命令行引导、故事章节和分享素材。增加离线宋体、黑体子集。
+- 汉字按字统计，支持中英混排、中文问句、固定短语、工作类型和时间胶囊猜想。
+- 导出时通过浏览器调试管道传递完整页面，无需读取本地文件网址。
+
+## 上游版本记录（英文）
 
 Every release of Agents Wrapped. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/): a new chapter or option is a minor version, a fix is a patch.
 

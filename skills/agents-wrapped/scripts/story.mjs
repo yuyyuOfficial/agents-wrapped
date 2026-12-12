@@ -1,5 +1,6 @@
 // Turns the list of days into everything the page shows: totals, records, a personality and what to try next.
 import { dayKey, slotCount } from './days.mjs';
+import { translate } from './locale.mjs';
 import { person } from './person.mjs';
 
 const DAY = 864e5;
@@ -9,25 +10,26 @@ const total = (o) => Object.values(o).reduce((a, b) => a + b, 0);
 const add = (to, from, f = (x) => x) => { for (const k in from || {}) to[k] = (to[k] || 0) + f(from[k]); };
 const or = (a, b) => (BigInt('0x' + (a || 0)) | BigInt('0x' + (b || 0))).toString(16);
 
-function advice(s, known) {
+function advice(s, known, tr) {
   const t = [], P = (n, d) => (d ? n / d : 0), rep = s.phrases.find(([k]) => ['make sure', 'properly', 'better'].includes(k));
-  if (rep && rep[1] >= 25) t.push(['Say it once', `You wrote “${rep[0]}” ${rep[1].toLocaleString('en')} times. Put what it means to you in a CLAUDE.md file and every session starts out knowing.`, 'file']);
-  if (known && !s.work.plans && s.prompts > 100) t.push(['Plan before you build', 'I didn\u2019t see plan mode in your sessions. Press Shift and Tab before a big job and read the plan first. It is cheaper to change a plan than a build.', 'plan']);
-  if (known && s.work.skills < 5 && s.prompts > 100) t.push(['Teach it a skill', 'If you explain the same job twice, ask Claude to turn it into a skill. Next time it is one short command.', 'star']);
-  if (known && s.work.helpers < 10 && s.prompts > 200) t.push(['Send more than one', 'For big research, ask Claude to use subagents. They look in several places at the same time and bring back one answer.', 'people']);
-  if (P(s.images, s.prompts) < 0.05 && s.prompts > 50) t.push(['Show it', 'You rarely sent pictures. A screenshot of what is wrong often beats three paragraphs about it.', 'camera']);
-  if (s.agents.length === 1 && s.prompts > 50) t.push(['Get a second opinion', 'Ask a different model to review your next big change. Two sets of eyes miss less than one.', 'eye']);
-  if (P(s.questions, s.prompts) < 0.15 && s.prompts > 100) t.push(['Ask why', 'Most of your messages were instructions. Ask it to explain one choice a day and you will learn faster than you expect.', 'chat']);
-  if (s.words / (s.prompts || 1) < 12 && s.prompts > 100) t.push(['Give it one more line', 'Your messages are short. One extra sentence about the goal saves a round of corrections.', 'write']);
-  if (s.persona.when === 'Midnight') t.push(['Leave it running', 'You do your best work late. Start a long job before bed and read the result with your coffee.', 'clock']);
-  t.push(['Come back next month', 'Run this again every few weeks. It keeps a diary of numbers, so next year’s story has every month in it.', 'calendar']);
+  if (rep && rep[1] >= 25) t.push([tr('Say it once'), tr`You wrote “${tr(rep[0])}” ${rep[1].toLocaleString('en')} times. Put what it means to you in a CLAUDE.md file and every session starts out knowing.`, 'file']);
+  if (known && !s.work.plans && s.prompts > 100) t.push([tr('Plan before you build'), tr('I didn\u2019t see plan mode in your sessions. Press Shift and Tab before a big job and read the plan first. It is cheaper to change a plan than a build.'), 'plan']);
+  if (known && s.work.skills < 5 && s.prompts > 100) t.push([tr('Teach it a skill'), tr('If you explain the same job twice, ask Claude to turn it into a skill. Next time it is one short command.'), 'star']);
+  if (known && s.work.helpers < 10 && s.prompts > 200) t.push([tr('Send more than one'), tr('For big research, ask Claude to use subagents. They look in several places at the same time and bring back one answer.'), 'people']);
+  if (P(s.images, s.prompts) < 0.05 && s.prompts > 50) t.push([tr('Show it'), tr('You rarely sent pictures. A screenshot of what is wrong often beats three paragraphs about it.'), 'camera']);
+  if (s.agents.length === 1 && s.prompts > 50) t.push([tr('Get a second opinion'), tr('Ask a different model to review your next big change. Two sets of eyes miss less than one.'), 'eye']);
+  if (P(s.questions, s.prompts) < 0.15 && s.prompts > 100) t.push([tr('Ask why'), tr('Most of your messages were instructions. Ask it to explain one choice a day and you will learn faster than you expect.'), 'chat']);
+  if (s.words / (s.prompts || 1) < 12 && s.prompts > 100) t.push([tr('Give it one more line'), tr('Your messages are short. One extra sentence about the goal saves a round of corrections.'), 'write']);
+  if (s.persona.when === 'Midnight') t.push([tr('Leave it running'), tr('You do your best work late. Start a long job before bed and read the result with your coffee.'), 'clock']);
+  t.push([tr('Come back next month'), tr('Run this again every few weeks. It keeps a diary of numbers, so next year’s story has every month in it.'), 'calendar']);
   return t.slice(0, 3);
 }
 
 /** Days in, story out. `from` and `to` are local dates. */
-export function tell(days, { from, to, name = '', label, note = '' }) {
+export function tell(days, { from, to, name = '', label, note = '', lang = 'en' }) {
+  const tr = translate(lang);
   const D = Math.round((Date.UTC(to.getFullYear(), to.getMonth(), to.getDate()) - Date.UTC(from.getFullYear(), from.getMonth(), from.getDate())) / DAY) + 1;
-  const s = { v: 1, label, name, note, from: dayKey(from), days: D, round: /^\d{4}$/.test(label) ? (new Date(+label, 1, 29).getMonth() === 1 ? 366 : 365) : D, daily: Array(D).fill(0), dayKind: Array(D).fill(null), prompts: 0, words: 0, images: 0, questions: 0, longest: 0, chats: 0, clock: Array(24).fill(0), active: 0 };
+  const s = { v: 1, label, lang, name, note, from: dayKey(from), days: D, round: /^\d{4}$/.test(label) ? (new Date(+label, 1, 29).getMonth() === 1 ? 366 : 365) : D, daily: Array(D).fill(0), dayKind: Array(D).fill(null), prompts: 0, words: 0, images: 0, questions: 0, longest: 0, chats: 0, clock: Array(24).fill(0), active: 0 };
   const kinds = {}, phrases = {}, typos = {}, projects = {}, tools = {}, langs = {}, models = {}, agents = {}, months = {};
   const work = { replies: 0, words: 0, right: 0, helpers: 0, plans: 0, skills: 0, commits: 0, stopped: 0 };
   let slots = 0, both = [0, 0], work9 = 0, play = 0, last = -1, rest = [0, 0], stops = [-1, 0], helpers = [-1, 0], run = 0, streak = [0, 0], best = [-1, 0], workFrom = null, workDays = 0, bestHours = null, first = null;
@@ -83,8 +85,8 @@ export function tell(days, { from, to, name = '', label, note = '' }) {
   // Then and now: the first and the last month with enough messages to say something.
   const full = s.months.filter((m) => m.prompts >= 15); s.then = full.length > 1 ? { from: full[0], to: full.at(-1) } : null;
   s.coverage = { workFrom, workDays, partial: workFrom !== null && s.active > 20 && workDays < s.active * 0.6 };
-  Object.assign(s, person(s, from));
-  s.next = advice(s, workDays > 5);
+  Object.assign(s, person(s, from, tr));
+  s.next = advice(s, workDays > 5, tr);
   return s;
 }
 

@@ -1,31 +1,31 @@
-name: Something broke
-description: It didn't run, the page or the video didn't work.
-title: "Broken: "
+name: 功能故障
+description: 无法运行脚本、打开页面或导出视频。
+title: "故障 · "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
-      value: "**Please never attach your history or the story page.** An error message and what you ran is enough."
+      value: 请使用虚构数据。切勿上传对话原文、历史记录、私人路径或完整年鉴。
   - type: textarea
     id: what
     attributes:
-      label: What happened?
-      placeholder: I ran ... and saw ...
+      label: 发生了什么？
+      placeholder: 我运行了……然后看到……
     validations:
       required: true
   - type: textarea
     id: error
     attributes:
-      label: The error, if there was one
-      description: Check it for anything private, like folder names, before pasting.
+      label: 错误信息（如有）
+      description: 请移除目录名和其他敏感信息后再粘贴。
       render: text
   - type: input
     id: version
     attributes:
-      label: Node version and browser
+      label: Node.js 版本和浏览器
       placeholder: Node 22, Chrome 132
   - type: dropdown
     id: os
     attributes:
-      label: Your computer
+      label: 操作系统
       options: [macOS, Windows, Linux]

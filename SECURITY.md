@@ -1,62 +1,24 @@
-# Safety and privacy
+# 纸上年鉴的安全与隐私
 
-Agents Wrapped reads the history your coding agents keep on your computer and turns it into numbers. Your prompts often hold things that must never leave: API keys, passwords, client names, code. This page says exactly what happens to them, and which test checks each promise.
+[English · 上游说明](SECURITY.en.md)
 
-## In one line
+## 读取范围
 
-It only reads, it keeps counts and nothing else, and it never connects to the internet.
+脚本在本机读取支持的编程助手留下的历史文件，例如 `~/.claude` 和 `~/.codex`。不会为统计代码量去遍历项目源码、读取密钥或打开项目里的 .env 文件。SQLite 使用只读的 immutable 模式。自选导出、备份、信件、合奏码和导入文件只在明确指定时读取。`--git` 会在已使用助手的项目中查询带 Claude 署名的提交。
 
-## What it reads
+## 处理与保留
 
-- The history files your agents already keep, such as `~/.claude`, `~/.codex`, `~/.gemini`, Cursor's and Copilot's storage. The `--look` table lists every folder it found.
-- Only if you ask: a claude.ai or ChatGPT export (`--chat`), an import file (`--import`), a copied `.claude` folder (`--also`), and with `--git` the dates of commits that credit Claude.
+- 预先过滤常见代码块、粘贴标记、路径和链接。对话按字数、日期和固定规则汇总，不把消息原文、回复原文和文件名写入故事。模型名由已知片段组成，项目路径以加盐摘要用于计数。
+- 默认在 `~/agents-wrapped` 保存日记和统计，`--out` 可改变位置。`--look` 也会更新日记。`--no-diary` 跳过本次日记写入，已有文件不会因此删除。自动更新须在向导中启用，执行 `--no-auto-diary` 可关闭。
+- 只有选择延长保留期或明确传入 `--keep-sessions`，才会备份并更新 Claude Code 的 `cleanupPeriodDays`。插件与上游版默认共用日记和偏好目录。
+- 输出文件尝试设置为仅所有者可读写（Unix 0600）。Windows 的实际访问权限受所在目录的 ACL 影响。避免选择公开或自动同步的目录。
 
-## What it never reads
+## 离线与分享
 
-- Your code. It never opens your project files. From the history it only takes the file type of an edited file (`.ts` counts as TypeScript), never the name or what is inside.
-- Your `.env` files, keychains, SSH keys, browser data or anything outside the agents' history folders.
-- Commit messages or diffs. `--git` asks git for commit hashes and dates only.
+首次用 npx 获取代码、安装插件或更新依赖时需要联网。生成器无需远程服务。HTML 内嵌字体、脚本与数据，通过 CSP 限制脚本并阻止网络连接。批量导出使用临时浏览器配置，先拦截请求，再经调试管道直接提供内存中的页面。回环地址用于满足 WebCodecs 的安全上下文要求，不启动服务器，其他请求会被拒绝。
 
-## What happens to your words
+**请勿公开完整 HTML、统计 JSON、日记或历史文件。** 自填署名、导入的助手名、来信和时间胶囊可能直接出现在作品或统计里。`--hide` 只控制可见章节。合奏码是可解码的统计数据，含有效署名、时段、活跃天数、24 小时分布和人格等，未加密。分享图片或视频前请检查内容。
 
-Each prompt is turned into numbers and thrown away, inside `scripts/text.mjs`:
+## 报告问题
 
-- It counts words, questions and pictures.
-- It counts phrases from a fixed list in the code ("please", "make sure", "not working"). Your own words are never stored, so they can't be shown.
-- A typo only counts when it is a scrambled version of a common word on a fixed list ("proeprly" counts for "properly"). The word shown is always the correct one from the list.
-- Model names are rebuilt from known parts. A private or custom model shows as "Another model".
-- Project folders become a short salted hash, only so they can be counted. Names and paths are never kept.
-
-Pasted blocks, code blocks, links and file paths are removed before anything is counted. Whatever is left can only ever match the fixed lists, so a key typed straight into a message counts as one word and is forgotten.
-
-## What it writes
-
-- Your story page, and if you want them, a video and pictures, in `~/agents-wrapped` (or `--out`).
-- A small diary of daily numbers (`diary.json`), so next year still has this year after agents delete old sessions. `--no-diary` turns it off.
-
-Every file is readable only by you (permission 600). It refuses to save inside any agent's folder, refuses to write through a link, and never changes, moves or deletes a history file. The one setting it can change is how long Claude Code keeps sessions (`cleanupPeriodDays` in your own `~/.claude/settings.json`), and only when you say yes in the terminal or pass `--keep-sessions`. It saves a copy of the file first and leaves every other setting as it was. The plugin's diary hook, if you switch it on, only reads and saves numbers. Databases are opened in SQLite's immutable mode, which doesn't even create a lock file.
-
-## No network
-
-- The scripts have no network code. The tests fail if `fetch`, `XMLHttpRequest`, `WebSocket`, `sendBeacon` or any `http://` address appears in them.
-- The story page carries a Content Security Policy with `connect-src 'none'` and `default-src 'none'`. Even if something tried, the browser would block it.
-- The video is made by your own browser in headless mode, with a fresh empty profile and extensions off.
-
-The website (laxnz.github.io/agents-wrapped) is separate. It shows a made up year and never sees your history.
-
-## How it is tested
-
-`npm test` builds a pretend home folder with every supported agent's history in it. Every private thing in it contains the word ZEBRA, along with fake secrets of every common shape: API keys, a GitHub token, an AWS key, a password, a private key, a `.env` database URL, an email and a code block. The tests check that:
-
-- none of them reaches any file it writes or anything it prints,
-- no history file changes by even one byte,
-- every file it writes is readable only by the owner,
-- the page loads nothing from the network and only runs its own script.
-
-## Sharing your story
-
-The page, video and pictures hold numbers, your first name if you gave one, and the note near the end if you added one. Read the note before you share the page.
-
-## Reporting a problem
-
-If you find a way something private could get out, please don't open a public issue. Use [GitHub's private vulnerability report](https://github.com/LaXnZ/agents-wrapped/security/advisories/new), or message [LaXnZ](https://laxnz.me). Please never attach real history: describe the shape of the data instead.
+请使用 GitHub 仓库的私密漏洞报告渠道（如已启用）。如无法私密报告，请先联系维护者确认渠道。仅使用虚构数据复现，请勿提交会话文件、凭证、真实路径或私人年鉴。

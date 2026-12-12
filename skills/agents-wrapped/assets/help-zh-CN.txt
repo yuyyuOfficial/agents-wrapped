@@ -1,0 +1,32 @@
+纸上年鉴 · 在本机把 AI 编程记录做成互动故事、视频和图片
+
+  node wrapped.mjs --demo         使用虚构数据体验
+  node wrapped.mjs --look         查看统计，默认更新本地日记
+  node wrapped.mjs --again        从日记生成，不重新读取历史
+  node wrapped.mjs [选项]         扫描并生成
+
+  --lang zh-CN                    默认简体中文，可选 en
+  --year 2026                     指定年份，默认今年，1 月默认去年
+  --days 90                       最近 7 至 366 天
+  --month 2026-11                 指定月份
+  --from 2026-03-01 --to 2026-05-31   自选时段，7 至 366 天
+  --name "小满"                   封面与分享卡片署名
+  --only "Codex,Cursor"           只统计指定助手，也可用 --skip 排除
+  --chat <文件>                   导入 claude.ai 或 ChatGPT 的 ZIP、目录或 conversations.json
+  --import <文件>                 其他助手的 JSONL，详见 references/import-format.md
+  --also <目录>                   其他电脑的 .claude 备份，以上三项均可重复
+  --git                           统计有 Claude 署名的提交
+  --note <文件>                   加入纯文本来信，内容会写入年鉴
+  --duet <合奏码或文件>           对比两份统计，最多加入 8 位朋友
+  --capsule "猜想一 | 猜想二"     给明年留下最多 3 条猜想
+  --project <目录>                只读该项目的记录，隐藏目录名
+  --shapes                        额外生成方形和横版图片
+  --music bright                  轻快 bright、舒缓 calm 或静音 none
+  --colours 7                     选择 0 至 29 号配色
+  --hide note,typos               隐藏指定章节，标识见 README
+  --keep-sessions                 备份设置后将 Claude Code 会话保留期改为 400 天
+  --no-auto-diary                 关闭会话结束后自动更新日记
+  --out <目录>                    指定输出目录
+  --no-diary                      本次不写入每日统计
+  --no-video                      跳过视频、配图和音轨
+  --no-open                       不自动打开页面

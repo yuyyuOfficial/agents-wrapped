@@ -72,7 +72,7 @@ export class Days {
     for (const b of blocks) {
       if (b?.type === 'text' && b.text && this.once(`t${id}${b.text.length}${b.text.slice(0, 40)}`)) {
         a.words += wordCount(b.text);
-        a.right += (b.text.match(/\byou(?:'|’)re (?:absolutely |completely |totally )?right\b/gi) || []).length;
+        a.right += (b.text.match(/\byou(?:'|’)re (?:absolutely |completely |totally )?right\b|你说得(?:完全)?对|你是对的/gi) || []).length;
       } else if (b?.type === 'tool_use' && this.once(`u${b.id}`)) {
         const tool = toolName(b.name);
         bump(a.tools, tool);

@@ -1,5 +1,5 @@
 {
-  "description": "Keeps the Agents Wrapped diary of daily numbers up to date when a Claude Code session ends, so next year's story still has days whose sessions Claude Code has deleted. It does nothing unless you said yes to it in the setup, runs at most once a day, reads only, and saves numbers, never words.",
+  "description": "仅在你启用后，在 Claude Code 会话结束时更新本地每日统计，不保存对话原文。",
   "hooks": {
     "SessionEnd": [
       {

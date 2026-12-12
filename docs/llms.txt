@@ -1,35 +1,12 @@
-# Agents Wrapped
+# 纸上年鉴 · Agents Wrapped 中文版
 
-> A free, private year in review for your AI coding agents. One command turns your Claude Code, Codex, Cursor, Copilot and Gemini CLI history into an interactive story, a video and pictures.
+把本机 Claude Code、Codex、Cursor、GitHub Copilot 等编程助手的历史做成互动年鉴、竖屏视频、海报、音乐与分享卡片，默认简体中文。示例只用虚构统计。
 
-- Run it once: `npx github:LaXnZ/agents-wrapped --name Nilu`
-- Claude Code: `/plugin marketplace add LaXnZ/agents-wrapped`, then `/plugin install agents-wrapped@laxnz`
-- Other agents with skills: `npx skills add LaXnZ/agents-wrapped`
-- Free, MIT licence, needs Node 18 or newer. Made by LaXnZ (https://laxnz.me).
-- Everything runs on the user's computer. History is only read, and nothing is uploaded.
-- Prompts become counts and are thrown away. It never opens code, .env files or keys, and tests plant fake secrets to prove none get out. Details: https://github.com/LaXnZ/agents-wrapped/blob/main/SECURITY.md
+- 仓库 https://github.com/yuyyuOfficial/agents-wrapped
+- 体验 npx github:yuyyuOfficial/agents-wrapped --demo --no-video
+- 预览统计 npx github:yuyyuOfficial/agents-wrapped --look
+- 用统计生成 npx github:yuyyuOfficial/agents-wrapped --again
+- 切换英文 --lang en
+- 上游 https://github.com/LaXnZ/agents-wrapped
 
-## Links
-
-- [Code and full guide](https://github.com/LaXnZ/agents-wrapped)
-- [Try a made up year](https://laxnz.github.io/agents-wrapped/demo.html)
-- [How an agent should run it](https://github.com/LaXnZ/agents-wrapped/blob/main/skills/agents-wrapped/SKILL.md)
-- [Vote on what comes next](https://github.com/LaXnZ/agents-wrapped/issues?q=is%3Aissue+is%3Aopen+label%3Aroadmap+sort%3Areactions-%2B1-desc)
-- [Suggest an idea or add an agent](https://github.com/LaXnZ/agents-wrapped/issues/new/choose)
-- [Import format for other agents](https://github.com/LaXnZ/agents-wrapped/blob/main/skills/agents-wrapped/references/import-format.md)
-
-## Questions
-
-**What is Agents Wrapped?** A free tool that looks at how you worked with AI coding agents this year and tells it as a story, a bit like Spotify Wrapped. You get an interactive page, a vertical video with music and a picture of every chapter.
-
-**Is my history uploaded anywhere?** No. Everything is read and made on your own computer. The scripts have no network code, the page blocks every request, and your prompts are turned into counts and thrown away. The code is open, so you can check.
-
-**Which agents does it work with?** Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode, Cline, Roo Code, Kilo Code, Qwen Code, Factory Droid, Goose, Pi, Continue and Aider. You can also add a claude.ai or ChatGPT data export, and anything else through a simple import file.
-
-**Do I need Claude Code to use it?** No. Run npx github:LaXnZ/agents-wrapped in a terminal and it works on its own. With Claude Code or another agent that supports skills, you can simply ask for it.
-
-**Claude Code deletes old sessions. Can it still show my whole year?** Mostly, yes. Your prompt history usually goes back much further than the sessions, so messages, days, hours and streaks can cover the year. It also keeps a small diary of numbers each time you run it.
-
-**Does it change my sessions or settings?** Never. Files are opened for reading only, and it refuses to save inside an agent’s own folder.
-
-**What does it cost?** Nothing. It is open source under the MIT licence.
+运行需 Node.js 18.3 或更新版本。数据由本机脚本处理。完整 HTML 可能包含自填署名、来信和时间胶囊，建议仅分享核对过的导出图片或视频。

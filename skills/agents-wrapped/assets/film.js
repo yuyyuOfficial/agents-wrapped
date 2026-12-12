@@ -10,7 +10,7 @@ const Film = (() => {
     let start = 0;
     return CUT.map(([id, beats]) => {
       const ch = CHAPTERS.find((c) => c.id === id); if (!ch) return null;
-      const q = ch.q ? ch.q() : {}, c = id === 'open' ? { lead: 'Agents Wrapped', big: S.name ? `${S.name}’s ${PERIOD}` : `My ${PERIOD}`, tail: `with ${S.agents.length > 1 ? s_(S.agents.length, 'agent') : S.agents[0]?.name || 'Claude'}` } : id === 'card' ? null : ch.card(q), [bg, dark] = tone(ch, q);
+      const q = ch.q ? ch.q() : {}, c = id === 'open' ? { lead: tr('Agents Wrapped'), big: signature ? tr`${signature}’s ${PERIOD}` : tr`My ${PERIOD}`, tail: tr`with ${S.agents.length > 1 ? s_(S.agents.length, 'agent') : S.agents[0]?.name || 'Claude'}` } : id === 'card' ? null : ch.card(q), [bg, dark] = tone(ch, q);
       const s = { id, ch, c, bg, ink: dark ? C.ivory : C.ink, start, len: beats * BEAT, base: { ...q, ...c?.q } }; if (c) { s.set = setWords(x, c, 100, 1560, 860); s.pic = fill(ch, above(s.set, 100, 225), { ...q, ...c.q }); } start += s.len; return s;
     }).filter(Boolean);
   }
@@ -38,7 +38,7 @@ const Film = (() => {
   function words(x, s, u, o) {
     if (!s.c) return; const { k } = at_(s, u); x.fillStyle = rgb(s.ink); x.textBaseline = 'alphabetic'; x.textAlign = 'left';
     s.set.forEach((l, i) => { const e = s.id === 'open' ? 1 : out((u - 0.45 - i * 0.1) / 0.55); if (e <= 0) return; x.globalAlpha = e * o; x.font = l.font; x.fillText(l.big && COUNTS.has(s.id) ? l.text.replace(/[\d,]+/, (n) => fmt(+n.replace(/,/g, '') * k)) : l.text, l.x, l.y + (1 - e) * 46); });
-    x.globalAlpha = 0.75 * o; x.font = '500 30px "Wrapped Sans",sans-serif'; x.fillText(S.name ? `${S.name}’s ${PERIOD}` : `My ${PERIOD}`, 100, 170); x.textAlign = 'right'; x.fillText('Agents Wrapped', 980, 170); x.textAlign = 'left'; x.globalAlpha = 1;
+    x.globalAlpha = 0.75 * o; x.font = '500 30px "Wrapped Sans",sans-serif'; x.fillText(signature ? tr`${signature}’s ${PERIOD}` : tr`My ${PERIOD}`, 100, 170, 660); x.textAlign = 'right'; x.fillText(tr('Agents Wrapped'), 980, 170); x.textAlign = 'left'; x.globalAlpha = 1;
   }
 
   // An MP4 file is boxes inside boxes. These few are all a player needs.
@@ -89,7 +89,7 @@ const Film = (() => {
     },
     async able() { try { return !!window.VideoEncoder && (await VideoEncoder.isConfigSupported(this.how)).supported; } catch { return false; } },
     how: { codec: 'avc1.640028', width: FW, height: FH, bitrate: 6e6, framerate: FPS, avc: { format: 'avc' } },
-    ready: () => Promise.all(['600 90px "Wrapped Serif"', '500 40px "Wrapped Sans"', '600 40px "Wrapped Sans"'].map((f) => document.fonts.load(f))),
+    ready: () => Promise.all(['600 90px "Wrapped Serif"', '500 40px "Wrapped Sans"', '600 40px "Wrapped Sans"'].map((f) => document.fonts.load(f, zh ? '纸 A' : 'A'))),
     /** Makes the whole video. `on` hears how far it is, from 0 to 1. Returns the file and whether it has music. */
     async make(on = () => {}) {
       await this.ready();

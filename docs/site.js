@@ -81,7 +81,7 @@ addEventListener('pointermove', (e) => { m.tx = e.clientX; m.ty = e.clientY; m.i
 document.addEventListener('pointerleave', () => (m.in = false));
 
 const box_ = $('#play'), show_ = $('#play iframe');
-function play() { if (W <= 860 || !box_.showModal) { location.href = 'demo.html#first'; return; } show_.src = 'demo.html#first'; box_.showModal(); show_.focus(); history.pushState({ play: 1 }, '', '#play'); }
+function play() { if (W <= 860 || !box_.showModal) { location.href = 'demo-en.html#first'; return; } show_.src = 'demo-en.html#first'; box_.showModal(); show_.focus(); history.pushState({ play: 1 }, '', '#play'); }
 for (const a of document.querySelectorAll('[data-play]')) a.addEventListener('click', (e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); play(); });
 box_.addEventListener('close', () => { show_.removeAttribute('src'); if (history.state?.play) history.back(); }); addEventListener('popstate', () => box_.open && box_.close()); box_.addEventListener('click', (e) => e.target === box_ && box_.close()); $('.shut').onclick = () => box_.close();
 

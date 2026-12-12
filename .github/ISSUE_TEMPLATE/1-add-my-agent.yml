@@ -1,41 +1,40 @@
-name: Add my agent
-description: Your coding agent isn't read yet, or not all of it is.
-title: "Add: "
+name: 新增助手支持
+description: 尚未识别某个助手，或只读到了部分记录。
+title: "新增助手 · "
 labels: ["new agent"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for helping. **Please never attach your history, prompts or session files.** They are private, and we never need the words to add an agent.
-        Readers are usually 10 to 30 lines in `skills/agents-wrapped/scripts/agents.mjs`. If you want to write one yourself, see [CONTRIBUTING.md](https://github.com/LaXnZ/agents-wrapped/blob/main/CONTRIBUTING.md).
+        请使用虚构数据。切勿上传对话原文、历史记录、私人路径或完整年鉴。
   - type: input
     id: agent
     attributes:
-      label: Which agent?
-      placeholder: For example, Amp, Zed, Warp
+      label: 助手名称
+      placeholder: 例如 Amp、Zed、Warp
     validations:
       required: true
   - type: input
     id: where
     attributes:
-      label: Where does it keep its history?
-      description: The folder, if you know it. A folder path is fine to share; the files inside are not.
+      label: 它把历史记录存在哪里？
+      description: 请隐去用户名和项目名，不要提交文件内容。
       placeholder: ~/.config/amp/threads
   - type: textarea
     id: shape
     attributes:
-      label: The shape of one record (optional)
-      description: 'Only the keys and their types, never the values. For example `{ "ts": number, "role": string, "content": string }`.'
+      label: 单条记录的结构（可选）
+      description: '只需字段名和类型，请勿附带真实值。例如 `{ "ts": number, "role": string, "content": string }`.'
       render: json
   - type: dropdown
     id: os
     attributes:
-      label: Your computer
+      label: 操作系统
       options: [macOS, Windows, Linux]
   - type: checkboxes
     id: help
     attributes:
-      label: Can you help?
+      label: 你愿意提供哪些帮助？
       options:
-        - label: I can test a reader on my computer and tell you the numbers.
-        - label: I'd like to write the reader myself.
+        - label: 我可以在本机测试并反馈统计结果。
+        - label: 我想参与编写解析器。

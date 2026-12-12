@@ -1,25 +1,25 @@
-title: "My year: "
+title: "我的年鉴 · "
 labels: ["show your year"]
 body:
   - type: markdown
     attributes:
       value: |
-        Post your share card or a picture from your story. **Only the picture, never your history or the story file** (the story file has your note from Claude in it).
+        仅上传检查过的分享卡图片，不要上传历史记录或完整年鉴。
   - type: textarea
     id: card
     attributes:
-      label: Your card
-      description: Drag the picture in here.
+      label: 你的分享卡
+      description: 将图片拖到这里。
     validations:
       required: true
   - type: input
     id: agents
     attributes:
-      label: Which agents? (optional)
+      label: 使用了哪些助手？（可选）
       placeholder: Claude Code, Codex
   - type: checkboxes
     id: show
     attributes:
-      label: On the website
+      label: 网站展示授权（可选）
       options:
-        - label: You may show my card on the Agents Wrapped website, with my GitHub name.
+        - label: 我允许纸上年鉴网站展示这张卡片并标注我的 GitHub 用户名。

@@ -1,286 +1,116 @@
 <div align="center">
 
-<img src="docs/icon.svg" width="72" height="72" alt="">
+<img src="docs/mark.svg" alt="" width="56">
 
-# Agents Wrapped
+# 纸上年鉴 · Agents Wrapped 中文版
 
-**Your year with Claude Code, Codex, Cursor, Copilot and other coding agents,<br>as a story you play, a video and pictures.**
+把你和 Claude Code、Codex、Cursor 一起编程的日子，折成一本能翻、能听、能分享的年鉴。
 
-Free, it runs on your computer, and nothing is sent anywhere.
-
-[![Tests](https://github.com/LaXnZ/agents-wrapped/actions/workflows/test.yml/badge.svg)](https://github.com/LaXnZ/agents-wrapped/actions/workflows/test.yml) [![Latest release](https://img.shields.io/github/v/release/LaXnZ/agents-wrapped?label=release&color=d97757)](https://github.com/LaXnZ/agents-wrapped/releases) [![MIT licence](https://img.shields.io/badge/licence-MIT-788c5d)](LICENSE) [![Node 18 or newer](https://img.shields.io/badge/node-%E2%89%A518-6a9bcc)](#install) [![Nothing leaves your computer](https://img.shields.io/badge/nothing%20leaves-your%20computer-c46686)](SECURITY.md)
-
-### [Play a made up year in your browser](https://laxnz.github.io/agents-wrapped/)
-
-[Install](#install) | [What you get](#what-you-get) | [Options](#options) | [What it can read](#what-it-can-read) | [Safe to use](#safe-to-use) | [Questions](#questions)
+**简体中文** · [English](README.en.md) · [下载离线示例](https://raw.githubusercontent.com/yuyyuOfficial/agents-wrapped/main/docs/demo.html) · [隐私说明](SECURITY.md) · [参与开发](CONTRIBUTING.md)
 
 </div>
 
-```bash
-npx github:LaXnZ/agents-wrapped --name Nilu
-```
+![纸上年鉴首页。纸页之间升起群山、朝阳和纸鹤。](docs/home-zh.webp)
 
-[![The story playing: the parcel opens, the sun comes up, the messages shake loose, the year is coloured in, their words tip a see-saw, a receipt prints, a book opens to its contents, the rings of a log are counted, a pack of model cards turns, and the personality appears](docs/story.webp)](https://laxnz.github.io/agents-wrapped/)
+## 先翻一翻
 
-## Every day is a strip of paper
+下面四张卡都来自「小满」的虚构数据。实际年鉴会根据你留下的记录选择章节。转动表盘，看看最常开工的时刻。撕开卡包，猜猜回你消息最多的模型。最后，拂过纸面，揭晓你的编程人格。
 
-The same 366 strips become a parcel, a sunrise, a heap, a spark, a shelf of books, a heatmap, a sky, a letter and, at the end, a picture of who you are. The shape of your spark comes from your own days, so no two look the same.
+| 每一天的刻度 | 黄金时段 | 模型卡包 | 编程人格 |
+|---|---|---|---|
+| ![最忙的一周](docs/zh-year.webp) | ![晚九点](docs/zh-clock.webp) | ![最常用的模型](docs/zh-models.webp) | ![暮色探索者](docs/zh-you.webp) |
 
-**You make it happen.** Every chapter asks for something before the next one opens: pull the bow, drag the sun up, strike out what went wrong, tear the pack open. Do it on the artwork, or press the button, which turns into Next when it is done.
-
-![Every chapter of a made up year, from the first message to the weather, the seasons, things that went wrong and the personality at the end](docs/chapters.webp)
-
-<sub>Every chapter of one made up year. Chapters you have no data for skip themselves, and two are chosen only for you, so every story is different.</sub>
-
-## No two are the same
-
-- **Chapters only you get.** It looks for what stands out in your year, like working at night, sending pictures instead of words or never working on a weekend, and gives your two strongest their own chapter.
-- **What you and your agents are.** Housemates, pen pals, sparring partners, partners in crime and others.
-- **Who you are.** 28 personalities, from the Midnight Builder to the Early Storyteller, each with a second side.
-- **Your colours, your spark and your tab icon** all come from your year.
-
-Nothing is random. The same year always tells the same story, and every sentence is a fact from your own numbers. A test builds 300 made up people and checks that their stories really differ.
-
-## Install
-
-You need [Node](https://nodejs.org) 18 or newer. Pick **one**. Nothing has to be cloned or built.
-
-| How | Command |
-|---|---|
-| **Claude Code plugin**, can be updated later | `/plugin marketplace add LaXnZ/agents-wrapped`<br>`/plugin install agents-wrapped@laxnz` |
-| **Any agent with skills** (Claude Code, Codex, Cursor and others) | `npx skills add LaXnZ/agents-wrapped` |
-| **No agent at all**, runs once and installs nothing | `npx github:LaXnZ/agents-wrapped --name Nilu` |
-
-Then ask in your own words: "make my Claude Wrapped", "show my year with Codex" or "my coding agents wrapped".
-
-> [!NOTE]
-> The package called `agents-wrapped` on npm is someone else's project. Use the commands above, with `LaXnZ/` in them.
-
-### What happens
-
-1. **It looks first.** Before anything is made, you choose. Run in a terminal, it asks in arrow key questions: your first name, older history to add, the music, which part of your history (only years that have messages), which agents to include, whether Claude Code should keep sessions longer, and where to save. It draws your year in the terminal, then asks Make my wrap or Stop here. Through an agent, you get a table like this, and you tell it what to change:
-
-   | Agent | Prompts in 2026 | Days | All prompts found | From | To |
-   |---|---:|---:|---:|---|---|
-   | Claude Code | 4,908 | 259 | 5,310 | 19 Nov 2025 | 31 Dec 2026 |
-   | Codex | 1,301 | 253 | 1,301 | 6 Jan 2026 | 31 Dec 2026 |
-   | Cursor | 291 | 118 | 702 | 3 Jun 2025 | 29 Jun 2026 |
-
-2. **Then it wraps.** The page opens in your browser. Turn the sound on. A little later the video and the pictures are ready next to it.
-
-The reading is done by a script, not by Claude, so thousands of prompts cost almost no tokens. Claude only sees the table.
-
-## What you get
-
-Everything you look at lands in a folder on your Desktop, such as `Agents Wrapped 2026` (or wherever you choose). The diary of daily numbers stays in `~/agents-wrapped`. Every file is readable only by you.
-
-| | File | What it is for |
-|---|---|---|
-| **The story** | `agents-wrapped-2026.html` | To play. One file that works offline, with music, a heatmap to colour in and a pack of cards to tear open |
-| **The video** | `agents-wrapped-2026.mp4` | To post. 9:16, 1080 by 1920, about 50 seconds, cut to the beat, words kept clear of the buttons in TikTok, Reels and Shorts |
-| **The pictures** | `agents-wrapped-2026-pictures/` | To post or send. Your card and one picture for every chapter, also 9:16 |
-| **A poster** | `01-poster.png` in the pictures | To print. Your spark big on cream paper, A4 at print quality, scales up to A2 |
-| **A track** | `agents-wrapped-2026-track.wav` | To listen. About a minute where every day is a note: busy days ring higher, days off are rests |
-| **A profile card** | `agents-wrapped-card-2026.svg` | For your GitHub profile README. Plain SVG with no script and no links |
-| **A duet code** | `duet-code-2026.txt` | To compare with a friend. Counts only, see [Duet](#duet-and-team) |
-
-<div align="center"><img src="docs/profile-card.svg" alt="A profile card: Nilu's 2026, The Evening Explorer, 6,500 messages, 259 days together, 1,047 hours"></div>
-
-The video and pictures are drawn by a browser you already have (Chrome, Edge, Brave or Chromium) in a hidden window with no internet. Without one, the story still works, and **Save video** in its last chapter makes the same video.
-
-## Options
-
-Run them with `npx github:LaXnZ/agents-wrapped`, or just tell your agent what you want.
-
-| Option | What it does |
-|---|---|
-| `--look`, then `--again` | See what was found first, then make everything from it without reading again |
-| `--name Nilu` | Your first name, for the cover and the card |
-| `--year 2026` | Another year. `--days 90` for the last 90 days |
-| `--month 2026-11` | One month, as a postcard. Works from the diary too |
-| `--from 2026-03-01 --to 2026-05-31` | Any dates up to a year: a sprint, a quarter, a launch |
-| `--project ~/code/my-app` | [The making of one project](#the-making-of-a-project) |
-| `--only "Codex,Cursor"` | Only these agents. `--skip` leaves some out |
-| `--hide note,typos` | Leave chapters out of the page, video and pictures before you share. `--help` lists every name |
-| `--colours 7` | Pick your colours yourself, 0 to 29. By default they come from who you are |
-| `--music calm` | `bright` (default), `calm`, or `none` for a quiet page and a silent video |
-| `--shapes` | Also make every chapter square (1080 by 1080) and wide (1920 by 1080) |
-| `--duet AW1.…` | [Compare with a friend](#duet-and-team), up to 8 times for a team |
-| `--capsule "a \| b \| c"` | [Seal guesses for next year](#a-time-capsule) |
-| `--chat`, `--import`, `--also`, `--git` | [Add more history](#but-my-old-sessions-are-gone) |
-| `--keep-sessions` | Have Claude Code keep sessions for 400 days instead of 30, so next year's story has every month. Changes that one setting in your own `settings.json`, after a copy |
-| `--no-auto-diary` | Stop the plugin from filling the diary in after each Claude Code session |
-| `--no-video` | The page only, in a second |
-| `--demo` | A made up year |
-
-<details>
-<summary><b>The making of a project</b></summary>
-
-<br>
+下载 [demo.html](docs/demo.html) 到本机，用浏览器打开即可。也可以安装 [Node.js](https://nodejs.org/zh-cn) 18.3 或更高版本，然后运行下面的命令。首次下载需要联网，示例使用虚构记录。
 
 ```bash
-npx github:LaXnZ/agents-wrapped --project ~/code/my-app --name Nilu
+npx github:yuyyuOfficial/agents-wrapped --demo --name 小满 --no-video
 ```
 
-A story of one project: only the messages and replies from inside that folder, with its days, hours, streak, kinds of work, models and, with `--git`, its commits. It works for folders you have since moved or deleted. The folder's name never appears; the page calls it your project. Messages from agents that don't record a folder are left out rather than guessed.
+## 安装和使用
 
-</details>
+三种方式任选一种。中文版的插件名是 `agents-wrapped-zh`，技能名沿用 `agents-wrapped`。
 
-<details id="duet-and-team">
-<summary><b>Duet and team</b></summary>
+**Claude Code 插件**　在 Claude Code 中依次输入两条命令。
 
-<br>
+```text
+/plugin marketplace add yuyyuOfficial/agents-wrapped
+/plugin install agents-wrapped-zh@paper-almanac
+```
 
-Every run saves a small code in `duet-code-2026.txt`. It holds only counts: messages, days, hours, your 24 hour clock, your top kind of work, your streak and your personality, plus your first name if you gave one. Never words, projects or paths. Swap codes with a friend, then:
+**Codex、Cursor 等支持技能的工具**
 
 ```bash
-npx github:LaXnZ/agents-wrapped --again --name Nilu --duet AW1.eyJu...
+npx skills add yuyyuOfficial/agents-wrapped
 ```
 
-Your two clocks of the day slide together, with who is the night owl, who interrupts more and how much you sent together. Give `--duet` up to 8 times for a team: everyone's day as rings around yours, who starts the day and who closes it. A code from someone else is checked field by field, so a changed one can't put anything else on your page.
+安装后可以说「帮我做一份 AI 编程年鉴」「看看最近 90 天我和 Codex 的协作记录」或「生成一张今年的编程人格卡」。如已安装上游同名技能，安装时注意选对来源。
 
-</details>
-
-<details id="a-time-capsule">
-<summary><b>A time capsule</b></summary>
-
-<br>
+**直接运行**　在终端里按方向键切换，空格勾选，回车确认。可选署名、音乐、时段、助手和保存目录。
 
 ```bash
-npx github:LaXnZ/agents-wrapped --again --capsule "More than 5,000 messages | Fewer late nights | I'll try Codex"
+npx github:yuyyuOfficial/agents-wrapped
 ```
 
-Up to three guesses, kept in `capsule.json` next to your page. Next year's story opens with an envelope from your past self, beside what really happened.
+如果已经下载仓库，把上面的 `npx github:yuyyuOfficial/agents-wrapped` 换成 `node skills/agents-wrapped/scripts/wrapped.mjs` 即可。无须安装项目依赖。在仓库根目录用 `claude --plugin-dir .` 也能临时加载本地插件。
 
-</details>
+## 做一份自己的年鉴
 
-## What it can read
+可以先用 `--look` 查看各助手的消息数、活跃天数和日期范围。它默认会把每天的统计写进本地日记。再用 `--again` 从日记生成，省去第二次扫描。
 
-It finds all of these by itself and puts them into one story.
+```bash
+npx github:yuyyuOfficial/agents-wrapped --look --year 2026
+npx github:yuyyuOfficial/agents-wrapped --again --year 2026 --name 小满 --only "Codex,Claude Code"
+```
 
-| Agent | Checked on |
+| 想做什么 | 添加参数 |
 |---|---|
-| Claude Code, Cursor, GitHub Copilot in VS Code, Gemini CLI, Qwen Code, Factory Droid | Real history |
-| Codex, Copilot CLI, OpenCode, Cline, Roo Code, Kilo Code, Pi, Goose, Continue, Aider | Sample files in their format |
-| claude.ai and ChatGPT chats, from their data export | Sample files in their format |
-| **Anything else**, through a [simple import format](skills/agents-wrapped/references/import-format.md) | Sample files |
-
-Agent missing, or a number looks wrong? [Open an issue](https://github.com/LaXnZ/agents-wrapped/issues/new/choose) with the numbers you expected. Never attach your history.
-
-### "But my old sessions are gone"
-
-Claude Code deletes session files after 30 days by default. This doesn't stop there:
-
-- **Your prompt history** normally goes back much further, so messages, days, hours, words and streaks can cover the whole year.
-- **A diary.** Each run keeps the numbers for each day. Run it every few weeks and next year's story has every month, even after the sessions are deleted.
-- **Exports.** `--chat` adds your claude.ai or ChatGPT chats. On claude.ai: Settings, Privacy, Export data.
-- **Other computers.** `--also <folder>` adds a copied `.claude` folder. Nothing is counted twice.
-- **Git.** `--git` counts commits that credit Claude, for as long as the repo exists.
-- **Keep them longer.** Run in a terminal, it offers to have Claude Code keep sessions for 400 days instead of 30 (or use `--keep-sessions`), so next year's story has every month.
-- **A diary that fills itself in.** With the Claude Code plugin, you can switch on a hook that saves the day's numbers after each session, at most once a day.
-
-The terminal setup also asks if you want to add older history, and checks each path as you type it.
-
-Chapters that need session files, like models and tools, say how many days they cover. It never changes your sessions. It changes a setting only if you say yes: in the terminal it offers to have Claude Code keep sessions for 400 days instead of 30, and that changes one line of your own `settings.json`, after saving a copy.
-
-## Safe to use
-
-It is built to run on your real history, the one with pasted API keys, passwords and client names in it.
-
-| Promise | How it is kept |
-|---|---|
-| **Your history is never changed** | Files are opened for reading only. Databases open in a mode that can't create files. It refuses to save inside an agent's folder |
-| **Nothing is sent anywhere** | The scripts have no network code. The page blocks every request. The hidden browser that draws the video has no internet and is thrown away after |
-| **Your words stay private** | Prompts become counts and are thrown away. The page has no prompts, replies, file names, project names or paths |
-| **Names can't leak** | Models, tools and languages are rebuilt from fixed lists. A private model shows up as "Another model" |
-| **Secrets and code stay out** | It never opens your code, `.env` files or keys. A key pasted into a prompt becomes a word count. Only phrases from a fixed list can ever appear |
-| **Only you can read it** | Every file is saved readable only by you, on your Desktop and in `~/agents-wrapped` |
-
-There is a [test for each promise](tests/wrapped.test.mjs). It builds a pretend home folder with every agent, hides a secret word in every private place, plants fake API keys, tokens, passwords, a private key and a `.env` line, and checks that none of them comes out and no history file changes. [SECURITY.md](SECURITY.md) has the detail and how to report a problem privately.
-
-The note from Claude near the end is the only text written about you. Claude writes it from the numbers, and you can skip it.
-
-## Questions
+| 改为英文 | `--lang en`，简体中文为默认值，可显式使用 `--lang zh-CN` |
+| 按时间回顾 | `--year 2026`、`--month 2026-11`、`--days 90` 或 `--from 2026-03-01 --to 2026-05-31` |
+| 筛选记录 | `--only "Codex,Cursor"` 或 `--skip Cursor`，仅回顾一个项目用 `--project ~/code/app`，项目模式会重新扫描 |
+| 加入旧记录 | `--chat 导出.zip`、`--also 备份/.claude`、[自定义导入](skills/agents-wrapped/references/import-format.md) 或 `--git` |
+| 调整呈现 | `--music calm` 选择舒缓音乐，`none` 静音，`--colours 7` 从 0 至 29 号配色中选择 |
+| 留下纪念 | `--note 信.txt` 或 `--capsule "超过 5000 条消息 \| 少熬几个夜"`，最多三条猜想 |
+| 和朋友比较 | `--duet 合奏码.txt`，可重复添加最多 8 人。合奏码含符合格式的署名、时段和汇总统计 |
+| 控制导出 | `--out ./年鉴`、`--no-open`、`--no-video`、`--shapes`（额外导出横图与方图） |
+| 控制留存 | `--no-diary` 不更新日记，`--no-auto-diary` 关闭自动更新。用 `--help` 查看详情 |
 
 <details>
-<summary><b>Which browser do I need?</b></summary>
-<br>Any recent one for the story. The video and pictures need Chrome, Edge, Brave or Chromium somewhere on the computer.
-</details>
+<summary>隐藏部分章节</summary>
 
-<details>
-<summary><b>Can I play it without a mouse?</b></summary>
-<br>Yes. Tab to the big button and press Enter: it does each chapter's action, then turns into Next. Every chapter is checked for accessibility on phones and computers, and it respects a device that asks for less motion.
-</details>
+例如使用 `--hide note,receipt,typos`。以下是可用标识，多个标识用英文逗号分隔。
 
-<details>
-<summary><b>Can I send the page to someone?</b></summary>
-<br>Yes. It is one file with numbers in it, plus your first name if you gave one. The note near the end is in there too, so read it first, or leave it out with <code>--hide note</code>.
-</details>
-
-<details>
-<summary><b>How are the numbers counted?</b></summary>
-<br>
-
-- **Messages** are what you typed. Commands, tool results and automatic messages don't count.
-- **Hours** count every 5 minutes in which you or an agent did something. Two agents at once count once.
-- **Kinds of work** and **phrases** come from short word lists in [text.mjs](skills/agents-wrapped/scripts/text.mjs).
-- **Scrambled words** are common words with the right letters in the wrong order, like "everyhting".
-- **Replies** are steps. One answer can have many.
-
-</details>
-
-<details>
-<summary><b>How do I update or remove it?</b></summary>
-<br>Update: <code>/plugin marketplace update laxnz</code> in Claude Code, or <code>npx skills update</code>. Your diary stays.<br>Remove: <code>/plugin uninstall agents-wrapped@laxnz</code>, then delete the <code>agents-wrapped</code> folder in your home folder.
-</details>
-
-<details>
-<summary><b>What's inside the repo?</b></summary>
-
-```
-skills/agents-wrapped/
-  SKILL.md             what Claude does, step by step
-  references/          the import format for other agents
-  scripts/
-    wrapped.mjs        the command: the setup, reading, the page, the video, where files go
-    ui.mjs             how it looks in a terminal: questions, bars, your year drawn in colour
-    keep.mjs           how long Claude Code keeps sessions, and keeping them longer if you say yes
-    sources.mjs        Claude Code, git and chat exports
-    agents.mjs         every other agent
-    text.mjs           turns a prompt into counts
-    days.mjs           numbers per day, joining them, and the diary
-    story.mjs          totals, records, and the receipt's list prices
-    person.mjs         what makes someone different: personality, own chapters, colours
-    page.mjs           puts it all into one safe HTML file
-    export.mjs         makes the video, pictures and track with a browser already there
-    card.mjs, duet.mjs, icon.mjs, demo.mjs   the profile card, duet codes, the tab icon, the made up year
-  assets/              the strips and every picture they make, the chapters, music, fonts and icons
-hooks/hooks.json       the plugin's diary hook, which does nothing unless you switch it on
-docs/                  the website and the demo
-scripts/site.mjs       rebuilds the website's live numbers (npm run site)
-scripts/shots.mjs      remakes the demo, its video and every picture here (npm run shots)
-tests/
-  wrapped.test.mjs     safety, every agent, every option (npm test)
-  terminal.test.mjs    the setup, answered at a real terminal in a made up home (needs python3)
+```text
+first count guess year words only1 only2 typos talk curious echo longest pictures
+oops weather clock squares rest kinds crew models hands book receipt langs
+helpers stop plan juggler cowrote peak travel seasons workplay yoy then age
+bond you duet team capsule note next
 ```
 
-No build step and no dependencies. Run `npm test` after a change. To add an agent, write a reader in `agents.mjs` (most are 10 to 30 lines) and add a sample to `tests/home.mjs`. [CONTRIBUTING.md](CONTRIBUTING.md) has the rest.
+隐藏只影响呈现。完整 HTML 中依然包含用于生成故事的数据，请优先分享导出的卡片、视频和图片。
 
 </details>
 
-## Help it along
+## 你会得到什么
 
-- **Vote** on [the roadmap](https://github.com/LaXnZ/agents-wrapped/issues?q=is%3Aissue+is%3Aopen+label%3Aroadmap+sort%3Areactions-%2B1-desc): the most thumbs up get built first.
-- **Have an idea?** Post it in [Ideas](https://github.com/LaXnZ/agents-wrapped/discussions/new?category=ideas).
-- **Show your year** in [Show and tell](https://github.com/LaXnZ/agents-wrapped/discussions/new?category=show-and-tell).
-- **A star** helps other people find it.
+默认优先把作品放到桌面的 `Agents Wrapped 2026` 等目录，日记和统计保存在 `~/agents-wrapped`。未检测到桌面时作品也放在该目录。使用 `--out` 可统一指定目录。相同时段会覆盖同名文件，保留中英文两套时请使用不同目录。
 
-Every change is in the [changelog](CHANGELOG.md).
+- **互动故事**是独立 HTML 文件。打开后可以拖动图案，也可以点底部按钮或按方向键。按 M 切换声音。
+- **图片和海报**包含竖屏卡片、各章配图和 A4 海报。个人主页还可用不含脚本的 SVG。
+- **视频与音乐**由本机 Chrome、Edge、Brave 或 Chromium 尝试生成。支持的浏览器可导出 1080 × 1920 的 MP4。部分浏览器只能生成无声视频，WAV 音轨单独保存。
+- **合奏码**可以用来比较两个人的作息。分享前请先检查署名。
 
-<br>
+![小满的 GitHub 个人卡片](docs/zh-profile.svg)
 
-<div align="center"><sub>
+## 数据是怎样算出来的
 
-Made by [LaXnZ](https://laxnz.me). Fonts: [Source Serif 4](https://github.com/adobe-fonts/source-serif) and [Instrument Sans](https://github.com/Instrument/instrument-sans) (SIL OFL). Logos from [Lobe Icons](https://github.com/lobehub/lobe-icons) (MIT), only to name the tool you used. [tokscale](https://github.com/junhoyeo/tokscale) helped find where agents keep history.<br>An unofficial project made for fun, not connected to Anthropic, Spotify or any agent it reads. Their names and logos belong to them. [MIT License](LICENSE)
+支持 Claude Code、Codex、Cursor、Gemini CLI、GitHub Copilot、OpenCode、Cline、Roo Code、Kilo Code、Qwen Code、Factory Droid、Pi、Goose、Continue 和 Aider。部分 SQLite 来源需要 Node.js 22.5 以上或系统安装的 sqlite3。claude.ai 和 ChatGPT 需要手动提供导出文件。
 
-</sub></div>
+汉字逐字计数，英文按词计数。问句、常用表达和工作类型根据固定规则估算，近义表达归入同一类。英文拼写错位只匹配预设词表。年轮和人格用于趣味回顾。用量小票根据可识别 Claude 模型的公开单价估算，实际费用以账单为准。
+
+历史不全时，工具、模型和回复统计可能只覆盖部分时间。插件默认不修改 Claude Code 的保留设置。只有主动选择延长或传入 `--keep-sessions` 才会先备份设置，再把会话保留时间设为 400 天。
+
+## 开发与许可
+
+`npm test` 运行测试，`npm run site` 使用虚构数据离线重建中文演示。排版采用 Noto Serif CJK SC、Noto Sans CJK SC 的字形子集，西文搭配 Source Serif 4 与 Instrument Sans，字体许可见 [fonts](skills/agents-wrapped/assets/fonts)。
+
+本项目基于 [LaXnZ/agents-wrapped](https://github.com/LaXnZ/agents-wrapped) 开发，保留原作者署名与 [MIT 许可](LICENSE)。中文版由 [yuyyuOfficial](https://github.com/yuyyuOfficial) 维护。

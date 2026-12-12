@@ -41,5 +41,5 @@ test('setup: keeping sessions longer changes one setting, keeps the rest, and sa
 });
 test('setup: stop here and ctrl+c make nothing', { skip }, () => {
   let h = fresh(), r = drive(h, 'enter|enter|enter|enter|enter|enter|enter|down+enter'); assert.equal(r.code, 0); assert.equal(shelf(h).length, 0);
-  h = fresh(); r = drive(h, 'ctrlc'); assert.equal(r.code, 130); assert.equal(shelf(h).length, 0); assert.match(r.screen, /Nothing was made/);
+  h = fresh(); r = drive(h, 'ctrlc'); assert.equal(r.code, 130); assert.equal(shelf(h).length, 0); assert.match(r.screen, /未生成年鉴/);
 });

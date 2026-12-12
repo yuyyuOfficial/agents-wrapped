@@ -4,6 +4,8 @@ import os, pty, sys, time, select
 # DRIVE_ENV holds extra environment as KEY=value;KEY=value, DRIVE_LOG where to save what was on screen.
 keys = [k.encode().decode('unicode_escape') for k in sys.argv[1].split('|')]
 env = dict(os.environ, **dict(kv.split('=', 1) for kv in os.environ.get('DRIVE_ENV', '').split(';') if kv))
+# Exercise the interactive wizard even when the test runner disables colour.
+env.update(TERM="xterm", NO_COLOR="")
 pid, fd = pty.fork()
 if pid == 0:
     os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))

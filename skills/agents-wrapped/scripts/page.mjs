@@ -3,6 +3,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { browserText, period, translate } from './locale.mjs';
 import { icon } from './icon.mjs';
 
 const asset = (f) => readFileSync(fileURLToPath(new URL(`../assets/${f}`, import.meta.url)));
@@ -14,12 +15,18 @@ const LOGOS = asset('logos.json').toString().trim(), ICONS = asset('icons.json')
 const ico = (n) => `<svg class="i i-${n}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;
 
 export function page(story) {
-  const data = JSON.stringify(story).replace(/</g, '\\u003c');
-  const script = `"use strict";\nconst STORY=${data};\nconst ICON=${ICONS};\nconst LOGO=${LOGOS};\n${['strips.js', 'sound.js', 'touch.js', 'chapters.js', 'film.js', 'app.js'].map((f) => asset(f)).join('\n')}`;
-  const style = face('Wrapped Serif', 'serif.woff2', '300 700') + face('Wrapped Sans', 'sans.woff2', '400 700') + asset('style.css');
-  const who = story.name ? story.name.replace(/[<>&"]/g, '') + '\u2019s ' : 'My ', title = `${who}${/^\d/.test(story.label) ? story.label : story.label.toLowerCase()} | Agents Wrapped`;
+  const zh = story.lang === 'zh-CN', tr = translate(story.lang);
+  const display = zh ? {
+    ...story, label: period(story),
+    models: story.models.map((m) => m.name === 'Another model' ? { ...m, name: tr(m.name) } : m),
+  } : story;
+  const data = JSON.stringify(display).replace(/</g, '\\u003c');
+  const script = `"use strict";\nconst STORY=${data};\n${browserText(story.lang)}\nconst ICON=${ICONS};\nconst LOGO=${LOGOS};\n${['strips.js', 'sound.js', 'touch.js', 'chapters.js', 'film.js', 'app.js'].map((f) => asset(f)).join('\n')}`;
+  const style = face('Wrapped Serif', 'serif.woff2', '300 700') + face('Wrapped Sans', 'sans.woff2', '400 700') + asset('style.css') +
+    (zh ? face('Wrapped Serif', 'zh-serif.woff2', '300 700') + face('Wrapped Sans', 'zh-sans.woff2', '400 700') + asset('zh.css') : '');
+  const who = story.name ? story.name.replace(/[<>&"]/g, '') + '\u2019s ' : 'My ', title = zh ? `${story.name.replace(/[<>&"]/g, '') || '我'}的 ${display.label} | 纸上年鉴` : `${who}${/^\d/.test(story.label) ? story.label : story.label.toLowerCase()} | Agents Wrapped`;
   return `<!doctype html>
-<html lang="en">
+<html lang="${zh ? 'zh-CN' : 'en'}">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src ${hash(script)}; style-src ${hash(style)}; font-src data:; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
@@ -27,7 +34,7 @@ export function page(story) {
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f0eee6">
-<meta name="description" content="A year with coding agents, told with one strip of paper for every day.">
+<meta name="description" content="${tr('A year with coding agents, told with one strip of paper for every day.')}">
 <meta name="application-name" content="Agents Wrapped">
 <meta name="apple-mobile-web-app-title" content="Agents Wrapped">
 <link rel="icon" type="image/png" sizes="64x64" href="${icon(story.daily, 64)}">
@@ -40,18 +47,18 @@ export function page(story) {
 <div id="phone">
 <header>
   <div id="track" aria-hidden="true"></div>
-  <button id="menu" type="button" aria-label="All chapters" title="All chapters">${ico('grid')}</button>
-  <button id="sound" type="button" aria-label="Turn the sound off" title="Turn the sound off">${ico('loud')}${ico('quiet')}</button>
+  <button id="menu" type="button" aria-label="${tr('All chapters')}" title="${tr('All chapters')}">${ico('grid')}</button>
+  <button id="sound" type="button" aria-label="${tr('Turn the sound off')}" title="${tr('Turn the sound off')}">${ico('loud')}${ico('quiet')}</button>
 </header>
 <main id="stage" tabindex="-1"></main>
 <footer>
-  <button id="back" type="button" aria-label="Back" title="Back">${ico('back')}</button>
-  <button id="keep" type="button" aria-label="Save this picture" title="Save this picture">${ico('save')}</button>
-  <button id="next" type="button"><span>Next</span>${ico('next')}</button>
+  <button id="back" type="button" aria-label="${tr('Back')}" title="${tr('Back')}">${ico('back')}</button>
+  <button id="keep" type="button" aria-label="${tr('Save this picture')}" title="${tr('Save this picture')}">${ico('save')}</button>
+  <button id="next" type="button"><span>${tr('Next')}</span>${ico('next')}</button>
 </footer>
 <p id="say" role="status"></p>
 </div>
-<dialog id="all" aria-label="All chapters"></dialog>
+<dialog id="all" aria-label="${tr('All chapters')}"></dialog>
 <script>${script}</script>
 </body>
 </html>

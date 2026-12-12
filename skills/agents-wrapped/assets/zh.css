@@ -1,0 +1,20 @@
+:root {
+  --serif: "Wrapped Serif", "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  --sans: "Wrapped Sans", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --ink: #172e2d;
+  --ivory: #faf4e8;
+}
+.big, .big.one, .mediumbig { line-height: 1.19; letter-spacing: 0; }
+.words .lead { font-size: clamp(15px, 2.05cqh, 22px); letter-spacing: .06em; }
+.words .tail { line-height: 1.6; font-size: clamp(15px, 2.1cqh, 21px); text-wrap: pretty; }
+.words .small { line-height: 1.55; }
+.words .mail { line-break: strict; }
+.is-open .lead { display: flex; align-items: center; gap: .6em; font: 600 1.25rem var(--serif); letter-spacing: .14em; }
+.is-open .lead::before { content: "卷"; color: var(--ivory); background: #ae3526; font-size: .82em; letter-spacing: 0; padding: .1em .3em; border-radius: 3px; transform: rotate(-5deg); }
+.is-open button.main { background: #ae3526; color: var(--ivory); border-color: transparent; letter-spacing: .08em; }
+.is-open .act { gap: 12px; flex-wrap: wrap; }
+.is-open .safe { font-size: clamp(12px, 3.1cqw, 16px); }
+@container phone (max-height:640px) {
+  .words .tail { font-size: 14px; line-height: 1.45; }
+  .words .small { font-size: 12px; }
+}

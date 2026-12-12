@@ -3,6 +3,7 @@
 //   [x1, y1, x2, y2, width at the start, width at the end, colour, opacity].
 const STRIPS = 366, TAU = Math.PI * 2, PI = Math.PI;
 const C = { ivory: [240, 238, 230], ink: [20, 20, 19], clay: [217, 119, 87], fig: [196, 102, 134], sky: [106, 155, 204], olive: [120, 140, 93], kraft: [212, 162, 127], oat: [227, 218, 204], cactus: [188, 209, 202], heather: [203, 202, 219], coral: [235, 206, 206], white: [255, 253, 248], plum: [94, 52, 72], pine: [58, 74, 48], navy: [42, 66, 98], rust: [150, 70, 45] };
+if (zh) Object.assign(C, { ivory: [250,244,232], ink: [23,46,45], clay: [224,110,80], fig: [210,125,118], sky: [134,175,181], olive: [143,172,148], pine: [41,79,70], navy: [28,60,72], kraft: [225,177,117], heather: [205,219,217] });
 const SEASON = [C.sky, C.heather, C.cactus, C.olive, C.kraft, C.clay, C.fig, C.coral, C.clay, C.kraft, C.oat, C.sky];
 const rgb = (c, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k;

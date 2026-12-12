@@ -1,14 +1,5 @@
-blank_issues_enabled: false
+blank_issues_enabled: true
 contact_links:
-  - name: Vote on what comes next
-    url: https://github.com/LaXnZ/agents-wrapped/issues?q=is%3Aissue+is%3Aopen+label%3Aroadmap+sort%3Areactions-%2B1-desc
-    about: Every idea on the roadmap is an issue. Give the ones you want a thumbs up.
-  - name: Suggest an idea
-    url: https://github.com/LaXnZ/agents-wrapped/discussions/new?category=ideas
-    about: A new screen, a new thing to make, anything you wish it did.
-  - name: Show your year
-    url: https://github.com/LaXnZ/agents-wrapped/discussions/new?category=show-and-tell
-    about: Post your share card. Only the picture, never your history.
-  - name: Ask a question
-    url: https://github.com/LaXnZ/agents-wrapped/discussions/categories/q-a
-    about: Stuck, or wondering how something works.
+  - name: 隐私与安全
+    url: https://github.com/yuyyuOfficial/agents-wrapped/blob/main/SECURITY.md
+    about: 报告问题前，请先了解哪些内容需要隐去。

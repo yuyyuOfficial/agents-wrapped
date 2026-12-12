@@ -10,7 +10,7 @@ const n = (x) => (Number.isFinite(x) && x >= 0 && x < 1e9 ? Math.round(x) : null
 /** The code for this story: "AW1." and the counts, base64url encoded. */
 export function makeCode(s) {
   const kind = Object.entries(s.kinds || {}).sort((a, b) => b[1] - a[1])[0]?.[0] || null;
-  const body = { n: NAME.test(s.name || '') ? s.name : '', l: s.label, p: s.prompts, d: s.active, h: s.hours, w: s.words, q: s.questions, x: s.work?.stopped || 0, t: s.streak?.days || 0, c: s.clock, k: KINDS.includes(kind) ? kind : null, y: s.persona?.name || '' };
+  const body = { n: NAME.test(s.name || '') ? s.name : '', l: s.label, p: s.prompts, d: s.active, h: s.hours, w: s.words, q: s.questions, x: s.work?.stopped || 0, t: s.streak?.days || 0, c: s.clock, k: KINDS.includes(kind) ? kind : null, y: s.persona ? `The ${s.persona.when} ${s.persona.role}` : '' };
   return 'AW1.' + Buffer.from(JSON.stringify(body)).toString('base64url');
 }
 

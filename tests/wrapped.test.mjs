@@ -18,7 +18,7 @@ import { card } from '../skills/agents-wrapped/scripts/card.mjs';
 
 const SKILL = fileURLToPath(new URL('../skills/agents-wrapped/', import.meta.url)), CLI = join(SKILL, 'scripts/wrapped.mjs');
 const env = (home) => ({ PATH: process.env.PATH, HOME: home, USERPROFILE: home });
-const run = (home, ...args) => spawnSync(process.execPath, [CLI, '--no-open', '--no-video', ...args], { env: env(home), encoding: 'utf8' });
+const run = (home, ...args) => spawnSync(process.execPath, [CLI, '--lang', 'en', '--no-open', '--no-video', ...args], { env: env(home), encoding: 'utf8' });
 const files = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? files(join(d, e.name)) : [join(d, e.name)]));
 const snapshot = (d, skip) => files(d).filter((f) => !f.startsWith(skip)).sort().map((f) => { const s = statSync(f); return `${f} ${s.size} ${s.mtimeMs} ${createHash('sha256').update(readFileSync(f)).digest('hex')}`; }).join('\n');
 const home = makeHome(), out = join(home, 'agents-wrapped'), all = ['--chat', '~/Downloads/claude.zip', '--chat', '~/Downloads/gpt', '--import', '~/Downloads/other.jsonl'];
@@ -144,7 +144,19 @@ test('the code has no way to reach the network and writes in one place', () => {
   }
   for (const f of ['app.js', 'chapters.js', 'strips.js', 'sound.js', 'touch.js', 'film.js']) assert.ok(!/\bfetch\(|XMLHttpRequest|WebSocket|innerHTML|sendBeacon|https?:\/\//.test(readFileSync(join(SKILL, 'assets', f), 'utf8')), f);
   // The scripts that read your history have no way to reach the internet either.
-  for (const f of readdirSync(join(SKILL, 'scripts'))) assert.ok(!/\bfetch\(|XMLHttpRequest|WebSocket|sendBeacon|node:https?\b|node:net\b|node:dgram\b|node:tls\b|https?:\/\/(?!www\.w3\.org\/2000\/svg\b)/.test(readFileSync(join(SKILL, 'scripts', f), 'utf8')), `scripts/${f} must not reach the network`); // the SVG namespace is a name, not a request
+  for (const f of readdirSync(join(SKILL, 'scripts'))) {
+    let source = readFileSync(join(SKILL, 'scripts', f), 'utf8');
+    if (f === 'export.mjs') {
+      // Only the virtual WebCodecs origin is allowed. It must be intercepted
+      // before navigation, with no fallback to a live socket.
+      assert.match(source, /await ask\('Fetch.enable'[\s\S]+await ask\('Page.navigate'/);
+      assert.match(source, /Fetch.fulfillRequest/);
+      assert.match(source, /Fetch.failRequest/);
+      assert.doesNotMatch(source, /Fetch.continueRequest/);
+      source = source.replace("const origin = 'http://127.0.0.1/';", '');
+    }
+    assert.ok(!/\bfetch\(|XMLHttpRequest|WebSocket|sendBeacon|node:https?\b|node:net\b|node:dgram\b|node:tls\b|https?:\/\/(?!www\.w3\.org\/2000\/svg\b)/.test(source), `scripts/${f} must not reach the network`);
+  }
 });
 
 test('it will not save inside an agent folder, even through a link', () => {

@@ -2,6 +2,11 @@
 // tidy list at the end. When the output goes to an agent or a file, it stays plain text, one line at a time.
 import { emitKeypressEvents } from 'node:readline';
 
+import { commandText } from './locale.mjs';
+
+let tr = commandText('en');
+export function setLanguage(lang) { tr = commandText(lang); }
+
 export const tty = !!process.stderr.isTTY && !process.env.NO_COLOR && process.env.TERM !== 'dumb';
 const paint = (code) => (s) => (tty ? `\x1b[${code}m${s}\x1b[0m` : String(s));
 export const bold = paint('1'), dim = paint('2'), clay = paint('38;2;217;119;87'), olive = paint('38;2;120;140;93');
@@ -12,7 +17,7 @@ const SEASON = [[106, 155, 204], [203, 202, 219], [188, 209, 202], [120, 140, 93
 export function banner() {
   if (!tty) return;
   const n = 36, bars = Array.from({ length: n }, (_, i) => { const [r, g, b] = SEASON[Math.floor((i / n) * 12)]; return `\x1b[38;2;${r};${g};${b}m▄`; }).join('');
-  err(`\n  ${bars}\x1b[0m\n  ${bold('Agents Wrapped')}  ${dim('your year with coding agents, made on this computer')}\n\n`);
+  err(`\n  ${bars}\x1b[0m\n  ${bold(tr('Agents Wrapped'))}  ${dim(tr('your year with coding agents, made on this computer'))}\n\n`);
 }
 
 /** One step. Returns a function that fills its bar (0 to 1), and .done() to tick it off with how long it took. */
@@ -33,7 +38,7 @@ export const info = (s) => err(tty ? `  ${dim('│')} ${s}\n` : `${s}\n`);
 export function summary(rows) {
   if (!tty || !rows.length) return;
   const w = Math.max(...rows.map(([n]) => n.length));
-  err(`\n  ${bold('Made for you')}\n`); for (const [n, p] of rows) err(`  ${olive('✓')} ${n.padEnd(w)}  ${dim(p)}\n`); err('\n');
+  err(`\n  ${bold(tr('Made for you'))}\n`); for (const [n, p] of rows) err(`  ${olive('✓')} ${n.padEnd(w)}  ${dim(p)}\n`); err('\n');
 }
 
 // Questions, drawn on a thin guide line. The one being asked is a diamond; answered ones fold to a single line.
@@ -46,7 +51,7 @@ function prompt(title, render, key) {
     const draw = (body, end) => { if (rows) err(`\x1b[${rows}A\x1b[J`); const s = `${end ? olive('◇') : clay('◆')} ${title}\n${body}`; err(s); rows = (s.match(/\n/g) || []).length; };
     const off = () => { i.off('keypress', on); i.setRawMode(false); i.pause(); };
     const on = (str, k = {}) => {
-      if (k.ctrl && k.name === 'c') { off(); err(`\n${dim('Stopped. Nothing was made.')}\n`); process.exit(130); }
+      if (k.ctrl && k.name === 'c') { off(); err(`\n${dim(tr('Stopped. Nothing was made.'))}\n`); process.exit(130); }
       const r = key(str, k); if (r === undefined) return draw(render(false), false);
       off(); draw(render(true, r), true); done(r);
     };
@@ -59,10 +64,10 @@ function prompt(title, render, key) {
 export function text(title, given = '', { allowEmpty = true, example = '', note = null } = {}) {
   if (!live()) return Promise.resolve(given);
   let v = given;
-  const hint = () => (v ? `Enter keeps ${v}, or type over it` : allowEmpty ? 'Type it, or press Enter to skip' : 'Type it, then press Enter') + ' (Ctrl+U clears)';
+  const hint = () => (v ? tr`Enter keeps ${v}, or type over it` : allowEmpty ? tr('Type it, or press Enter to skip') : tr('Type it, then press Enter')) + tr(' (Ctrl+U clears)');
   return prompt(title, (end) => end
-    ? `${line} ${v ? v : dim('skipped')}\n${line}\n`
-    : `${line} ${v}${clay('▌')}${!v && example ? dim(` e.g. ${example}`) : ''}\n${note && v ? `${line} ${dim(note(v))}\n` : ''}${dim(`└ ${hint()}`)}\n`, (str, k) => {
+    ? `${line} ${v ? v : dim(tr('skipped'))}\n${line}\n`
+    : `${line} ${v}${clay('▌')}${!v && example ? dim(tr` e.g. ${example}`) : ''}\n${note && v ? `${line} ${dim(note(v))}\n` : ''}${dim(`└ ${hint()}`)}\n`, (str, k) => {
     if ((k.name === 'return' || k.name === 'enter')) return allowEmpty || v.trim() ? v.trim() : undefined;
     if (k.name === 'backspace') v = v.slice(0, -1); else if (k.name === 'escape' || (k.ctrl && k.name === 'u')) v = ''; else if (str && !k.ctrl && !k.meta && str >= ' ') v += str;
   });
@@ -72,7 +77,7 @@ export function text(title, given = '', { allowEmpty = true, example = '', note 
 export function select(title, options, start = 0) {
   if (!live()) return Promise.resolve(start);
   let at = start;
-  return prompt(title, (end, r) => (end ? `${line} ${dim(options[r].label)}\n${line}\n` : options.map((o, n) => `${line} ${n === at ? clay('●') : dim('○')} ${n === at ? bold(o.label) : o.label}${o.hint ? dim(`  ${o.hint}`) : ''}`).join('\n') + `\n${dim('└ ↑ ↓ to move, Enter to choose')}\n`), (str, k) => {
+  return prompt(title, (end, r) => (end ? `${line} ${dim(options[r].label)}\n${line}\n` : options.map((o, n) => `${line} ${n === at ? clay('●') : dim('○')} ${n === at ? bold(o.label) : o.label}${o.hint ? dim(`  ${o.hint}`) : ''}`).join('\n') + `\n${dim(tr('└ ↑ ↓ to move, Enter to choose'))}\n`), (str, k) => {
     if (k.name === 'up') at = (at + options.length - 1) % options.length; else if (k.name === 'down') at = (at + 1) % options.length; else if ((k.name === 'return' || k.name === 'enter')) return at;
   });
 }
@@ -82,7 +87,7 @@ export function pick(title, options, { none = false } = {}) {
   const on = options.map((o) => o.on !== false);
   if (!live()) return Promise.resolve(on);
   let at = 0;
-  return prompt(title, (end) => (end ? `${line} ${dim(options.filter((_, n) => on[n]).map((o) => o.label).join(', ') || 'none, skipped')}\n${line}\n` : options.map((o, n) => `${line} ${n === at ? clay('›') : ' '} ${on[n] ? olive('■') : dim('□')} ${on[n] ? o.label : dim(o.label)}${o.hint ? dim(`  ${o.hint}`) : ''}`).join('\n') + `\n${dim(`└ space to tick, a for all, Enter ${none ? 'to go on (none is fine)' : 'when done'}`)}\n`), (str, k) => {
+  return prompt(title, (end) => (end ? `${line} ${dim(options.filter((_, n) => on[n]).map((o) => o.label).join(', ') || tr('none, skipped'))}\n${line}\n` : options.map((o, n) => `${line} ${n === at ? clay('›') : ' '} ${on[n] ? olive('■') : dim('□')} ${on[n] ? o.label : dim(o.label)}${o.hint ? dim(`  ${o.hint}`) : ''}`).join('\n') + `\n${dim(tr`└ space to tick, a for all, Enter ${none ? tr('to go on (none is fine)') : tr('when done')}`)}\n`), (str, k) => {
     if (k.name === 'up') at = (at + options.length - 1) % options.length; else if (k.name === 'down') at = (at + 1) % options.length;
     else if (k.name === 'space') { on[at] = !on[at]; if (!none && !on.some(Boolean)) on[at] = true; } else if (str === 'a') on.fill(true); else if ((k.name === 'return' || k.name === 'enter')) return [...on];
   });
@@ -95,5 +100,5 @@ export function year(daily, line1) {
   const col = (i) => { const [r, g, b] = SEASON[Math.min(11, Math.floor((i / n) * 12))]; return `\x1b[38;2;${r};${g};${b}m`; };
   let out = '\n';
   for (let r = rows - 1; r >= 0; r--) out += `  ${sums.map((v, i) => { const h = Math.sqrt(v / most) * rows * 8 - r * 8; return col(i) + (h >= 8 ? '█' : h > 0 ? cell[Math.max(1, Math.round(h))] : ' '); }).join('')}\x1b[0m\n`;
-  err(`${out}  ${dim('Jan'.padEnd(Math.floor(n / 2)) + 'Jul'.padEnd(Math.ceil(n / 2) - 3) + 'Dec')}\n  ${line1}\n\n`);
+  err(`${out}  ${dim(tr('Jan').padEnd(Math.floor(n / 2)) + tr('Jul').padEnd(Math.ceil(n / 2) - 3) + tr('Dec'))}\n  ${line1}\n\n`);
 }

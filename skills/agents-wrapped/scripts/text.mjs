@@ -68,14 +68,34 @@ export function ownWords(text) {
     .replace(/(?:^|\s)['"]?(?:~|\.{1,2})?\/[^\s'"]+/g, ' ');
 }
 
+// Keep the original fixed category keys so bilingual diaries can be merged.
+// Chinese expressions are matched on cleaned text, before character counting.
+const ZH_PHRASES = {
+  please: /请(?!求|假)|麻烦你?/g, 'thank you': /多谢|谢谢|感谢/g, sorry: /抱歉|不好意思|对不起/g,
+  'make sure': /确保|务必/g, properly: /认真一点|仔细一点/g, better: /改进|优化|更好/g,
+  'not working': /没用|不生效|不能用|不管用|还是不行|无法运行/g, 'try again': /再试(?:一下|一次|试)?|重试|重新来/g,
+  why: /为什么|为何/g, wait: /等一下|等等|先停/g, 'are you sure': /确定吗|确认吗/g,
+  okay: /好的|可以了|行吧/g, perfect: /太好了|太棒了|完美|真棒/g, quickly: /尽快|快点|快一点/g,
+  actually: /其实|实际上/g, 'one more thing': /还有一件事|另外|顺便/g, haha: /哈{2,}/g, hello: /你好|早上好|嗨/g,
+};
+const ZH_KINDS = {
+  design: /设计|布局|界面|配色|字体|排版|样式|图标|动画|间距|移动端/g,
+  fix: /修复|排查|报错|错误|崩溃|调试|故障|失败|不生效|无法运行/g,
+  build: /实现|新增|添加|创建|新建|搭建|生成|开发|安装|构建/g,
+  write: /撰写|改写|写作|文案|文档|翻译|润色|起草|邮件/g,
+  explore: /解释|怎么|如何|为什么|查找|对比|搜索|分析|调研|研究|学习|是什么/g,
+  ship: /部署|上线|发布|合并|提交|推送|发版/g,
+  plan: /计划|规划|方案|建议|策略|下一步|路线图|推荐/g,
+};
+const separateHan = (s) => s.replace(/\p{Script=Han}/gu, ' $& ');
 const count = (re, s) => (s.match(re) || []).length;
 
 export function readPrompt(raw) {
   const images = new Set(raw.match(/\[Image #\d+\]/g) || []).size;
   const text = ownWords(raw).slice(0, 20000);
   const lower = text.toLowerCase().replace(/[‘’]/g, "'");
-  const words = lower.match(/[\p{L}\p{M}\p{N}'-]+/gu) || [];
-  const out = { words: words.length, images, phrases: {}, kind: null, typos: {}, question: /\?/.test(text) || /^\s*(what|why|how|when|where|who|can|could|should|is|are|do|does|will)\b/.test(lower) };
+  const words = separateHan(lower).match(/[\p{L}\p{M}\p{N}'-]+/gu) || [];
+  const out = { words: words.length, images, phrases: {}, kind: null, typos: {}, question: /[?？]|(?:吗|么|呢)[。！!\s]*$|为什么|怎么|如何|能否|是否|什么|哪里|哪个/.test(text) || /^\s*(what|why|how|when|where|who|can|could|should|is|are|do|does|will)\b/.test(lower) };
 
   // Scrambled words count for their real word too, so "proeprly" is still "properly".
   const fixed = words.map((w) => {
@@ -86,13 +106,13 @@ export function readPrompt(raw) {
     return real;
   }).join(' ');
 
-  for (const [name, re] of Object.entries(PHRASES)) { const n = count(re, fixed); if (n) out.phrases[name] = n; }
+  for (const [name, re] of Object.entries(PHRASES)) { const n = count(re, fixed) + count(ZH_PHRASES[name], lower); if (n) out.phrases[name] = n; }
   let best = 0;
-  for (const [name, re] of Object.entries(KINDS)) { const n = count(re, fixed); if (n > best) { best = n; out.kind = name; } }
+  for (const [name, re] of Object.entries(KINDS)) { const n = count(re, fixed) + count(ZH_KINDS[name], lower); if (n > best) { best = n; out.kind = name; } }
   return out;
 }
 
-export const wordCount = (s) => (s.match(/[\p{L}\p{N}][\p{L}\p{M}\p{N}'’-]*/gu) || []).length;
+export const wordCount = (s) => (separateHan(s).match(/[\p{L}\p{N}][\p{L}\p{M}\p{N}'’-]*/gu) || []).length;
 
 /**
  * "claude-opus-5-5" becomes "Opus 5.5" and "gpt-5.3-codex" becomes "GPT 5.3 Codex". Names are rebuilt from
