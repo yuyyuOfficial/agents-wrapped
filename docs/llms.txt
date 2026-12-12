@@ -3,9 +3,9 @@
 把本机 Claude Code、Codex、Cursor、GitHub Copilot 等编程助手的历史做成互动年鉴、竖屏视频、海报、音乐与分享卡片，默认简体中文。示例只用虚构统计。
 
 - 仓库 https://github.com/yuyyuOfficial/agents-wrapped
-- 体验 npx github:yuyyuOfficial/agents-wrapped --demo --no-video
-- 预览统计 npx github:yuyyuOfficial/agents-wrapped --look
-- 用统计生成 npx github:yuyyuOfficial/agents-wrapped --again
+- 体验 npx git+https://github.com/yuyyuOfficial/agents-wrapped.git --demo --no-video
+- 预览统计 npx git+https://github.com/yuyyuOfficial/agents-wrapped.git --look
+- 用统计生成 npx git+https://github.com/yuyyuOfficial/agents-wrapped.git --again
 - 切换英文 --lang en
 - 上游 https://github.com/LaXnZ/agents-wrapped
 

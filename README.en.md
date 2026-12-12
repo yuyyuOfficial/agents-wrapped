@@ -19,7 +19,7 @@ Free, it runs on your computer, and nothing is sent anywhere.
 </div>
 
 ```bash
-npx github:yuyyuOfficial/agents-wrapped --lang en --name Nilu
+npx git+https://github.com/yuyyuOfficial/agents-wrapped.git --lang en --name Nilu
 ```
 
 [![The story playing: the parcel opens, the sun comes up, the messages shake loose, the year is coloured in, their words tip a see-saw, a receipt prints, a book opens to its contents, the rings of a log are counted, a pack of model cards turns, and the personality appears](docs/story.webp)](https://laxnz.github.io/agents-wrapped/)
@@ -51,7 +51,7 @@ You need [Node](https://nodejs.org) 18 or newer. Pick **one**. Nothing has to be
 |---|---|
 | **Claude Code plugin**, can be updated later | `/plugin marketplace add yuyyuOfficial/agents-wrapped`<br>`/plugin install agents-wrapped-zh@paper-almanac` |
 | **Any agent with skills** (Claude Code, Codex, Cursor and others) | `npx skills add yuyyuOfficial/agents-wrapped` |
-| **No agent at all**, runs once and installs nothing | `npx github:yuyyuOfficial/agents-wrapped --lang en --name Nilu` |
+| **No agent at all**, runs once and installs nothing | `npx git+https://github.com/yuyyuOfficial/agents-wrapped.git --lang en --name Nilu` |
 
 Then ask in your own words: "make my Claude Wrapped", "show my year with Codex" or "my coding agents wrapped".
 
@@ -94,7 +94,7 @@ The video and pictures are drawn by a browser you already have (Chrome, Edge, Br
 
 ## Options
 
-Run them with `npx github:yuyyuOfficial/agents-wrapped --lang en`, or just tell your agent what you want.
+Run them with `npx git+https://github.com/yuyyuOfficial/agents-wrapped.git --lang en`, or just tell your agent what you want.
 
 | Option | What it does |
 |---|---|
@@ -123,7 +123,7 @@ Run them with `npx github:yuyyuOfficial/agents-wrapped --lang en`, or just tell 
 <br>
 
 ```bash
-npx github:yuyyuOfficial/agents-wrapped --lang en --project ~/code/my-app --name Nilu
+npx git+https://github.com/yuyyuOfficial/agents-wrapped.git --lang en --project ~/code/my-app --name Nilu
 ```
 
 A story of one project: only the messages and replies from inside that folder, with its days, hours, streak, kinds of work, models and, with `--git`, its commits. It works for folders you have since moved or deleted. The folder's name never appears; the page calls it your project. Messages from agents that don't record a folder are left out rather than guessed.
@@ -138,7 +138,7 @@ A story of one project: only the messages and replies from inside that folder, w
 Every run saves a small code in `duet-code-2026.txt`. It holds only counts: messages, days, hours, your 24 hour clock, your top kind of work, your streak and your personality, plus your first name if you gave one. Never words, projects or paths. Swap codes with a friend, then:
 
 ```bash
-npx github:yuyyuOfficial/agents-wrapped --lang en --again --name Nilu --duet AW1.eyJu...
+npx git+https://github.com/yuyyuOfficial/agents-wrapped.git --lang en --again --name Nilu --duet AW1.eyJu...
 ```
 
 Your two clocks of the day slide together, with who is the night owl, who interrupts more and how much you sent together. Give `--duet` up to 8 times for a team: everyone's day as rings around yours, who starts the day and who closes it. A code from someone else is checked field by field, so a changed one can't put anything else on your page.
@@ -151,7 +151,7 @@ Your two clocks of the day slide together, with who is the night owl, who interr
 <br>
 
 ```bash
-npx github:yuyyuOfficial/agents-wrapped --lang en --again --capsule "More than 5,000 messages | Fewer late nights | I'll try Codex"
+npx git+https://github.com/yuyyuOfficial/agents-wrapped.git --lang en --again --capsule "More than 5,000 messages | Fewer late nights | I'll try Codex"
 ```
 
 Up to three guesses, kept in `capsule.json` next to your page. Next year's story opens with an envelope from your past self, beside what really happened.

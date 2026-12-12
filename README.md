@@ -23,7 +23,7 @@
 下载 [demo.html](docs/demo.html) 到本机，用浏览器打开即可。也可以安装 [Node.js](https://nodejs.org/zh-cn) 18.3 或更高版本，然后运行下面的命令。首次下载需要联网，示例使用虚构记录。
 
 ```bash
-npx github:yuyyuOfficial/agents-wrapped --demo --name 小满 --no-video
+npx git+https://github.com/yuyyuOfficial/agents-wrapped.git --demo --name 小满 --no-video
 ```
 
 ## 安装和使用
@@ -48,18 +48,26 @@ npx skills add yuyyuOfficial/agents-wrapped
 **直接运行**　在终端里按方向键切换，空格勾选，回车确认。可选署名、音乐、时段、助手和保存目录。
 
 ```bash
-npx github:yuyyuOfficial/agents-wrapped
+npx git+https://github.com/yuyyuOfficial/agents-wrapped.git
 ```
 
-如果已经下载仓库，把上面的 `npx github:yuyyuOfficial/agents-wrapped` 换成 `node skills/agents-wrapped/scripts/wrapped.mjs` 即可。无须安装项目依赖。在仓库根目录用 `claude --plugin-dir .` 也能临时加载本地插件。
+如果 npx 下载缓慢、提示 SSH 权限不足，或希望以后离线运行，可以通过 HTTPS 克隆一次。已有源码时，直接在仓库根目录执行第三行即可，无须安装项目依赖。
+
+```bash
+git clone --depth 1 https://github.com/yuyyuOfficial/agents-wrapped.git
+cd agents-wrapped
+node skills/agents-wrapped/scripts/wrapped.mjs --demo --name 小满 --no-video
+```
+
+去掉示例参数即可进入向导。在仓库根目录用 `claude --plugin-dir .` 也能临时加载本地插件。
 
 ## 做一份自己的年鉴
 
 可以先用 `--look` 查看各助手的消息数、活跃天数和日期范围。它默认会把每天的统计写进本地日记。再用 `--again` 从日记生成，省去第二次扫描。
 
 ```bash
-npx github:yuyyuOfficial/agents-wrapped --look --year 2026
-npx github:yuyyuOfficial/agents-wrapped --again --year 2026 --name 小满 --only "Codex,Claude Code"
+npx git+https://github.com/yuyyuOfficial/agents-wrapped.git --look --year 2026
+npx git+https://github.com/yuyyuOfficial/agents-wrapped.git --again --year 2026 --name 小满 --only "Codex,Claude Code"
 ```
 
 | 想做什么 | 添加参数 |
